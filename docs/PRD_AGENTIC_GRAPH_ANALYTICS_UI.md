@@ -17,11 +17,14 @@
   answering 503 on every path on 2026-12-01, dead for an unknown part of
   those eleven days while the control plane reported DEPLOYED throughout.
   (2) NFR-21 and NFR-22 implementation notes corrected: both cited
-  `scripts/byoc_deploy.py`, which a repo-wide grep shows nothing imports,
-  invokes or documents — the PRD's own two references were its only
-  callers. The live deploy path is `scripts/byoc-deploy`, the pinned
-  external `arango-byoc-deploy` tool, which now also refuses a bundle whose
-  own version source disagrees with the release it would upload as. The
+  `scripts/byoc_deploy.py`, which is no longer the deploy path. That is
+  `scripts/byoc-deploy`, the pinned external `arango-byoc-deploy` tool,
+  which now also refuses a bundle whose own version source disagrees with
+  the release it would upload as. The superseded script is not dead code —
+  `tests/unit/test_byoc_deploy.py` still imports it and pins ten of
+  NFR-22's rollback and verification behaviours against it, so it must not
+  be deleted without moving or retiring those tests. It is simply not what
+  deploys, which is why citing it as the implementation misleads. The
   requirements themselves were correct; only the citations had rotted.
 - **0.8.1 (2026-11-18)** — **FR-18a (Planned algorithms are validated
   where they are generated)**, from an accepted `/prd-sync` patch. FR-75
