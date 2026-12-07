@@ -115,3 +115,4 @@ aga-service.tar.gz
 .cursor/rules/*.mdc.pre-update.*
 .cursor/hooks/shared_memory_*.py
 .cursor/hooks.json
+.cursor/rules/fix-upstream-dont-fork.mdc
