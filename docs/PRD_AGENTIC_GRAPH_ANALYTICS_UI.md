@@ -1291,7 +1291,7 @@ older requirement, this section wins.
   tenant-scoped, and MUST warn when an analysis would span tenants rather than
   silently aggregating across them. An analysis that silently spans tenants is a
   wrong answer, not a slow one.
-  *(Implemented: `graph_analytics_ai/product/service.py:6558`. FR-65b is
+  *(Implemented: `graph_analytics_ai/product/service.py:6559`. FR-65b is
   unassigned; the lettering skips it.)*
 - **FR-66 (Per-named-graph profiles):** A connection profile may have
   zero or more `GraphProfile` rows per database — one per named graph
@@ -1448,7 +1448,7 @@ older requirement, this section wins.
   confirmation`.
 
   *(Partial: `_schema_observations_from_graph_profile`
-  (`graph_analytics_ai/product/service.py:6746`) now reads the conceptual
+  (`graph_analytics_ai/product/service.py:6747`) now reads the conceptual
   schema rather than only raw collection lists — it surfaces entity types,
   relationship types with from→to entities, `graph_purpose`, and cross-graph
   links from any GraphSet containing the profile, and `_build_requirements_draft`
