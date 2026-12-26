@@ -1536,7 +1536,7 @@ older requirement, this section wins.
   (`graph_analytics_ai/product/service.py:1154` for the requirement version,
   `graph_analytics_ai/product/service.py:1174` for the run) and ephemeral versions are
   filtered out of the curated list in `get_workspace_overview`
-  (`graph_analytics_ai/product/service.py:392`). "Reports what it chose and why": the
+  (`graph_analytics_ai/product/service.py:391`). "Reports what it chose and why": the
   planner's reason is carried on `UseCase.rationale`
   (`graph_analytics_ai/ai/generation/use_cases.py:47`) rather than folded into the
   description, and the Discovery Summary opens with the analysis selected, the algorithm, the
