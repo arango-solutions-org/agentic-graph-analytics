@@ -1,6 +1,6 @@
 # Product Requirements Document: Agentic Graph Analytics UI
 
-**Version:** 0.8.3  
+**Version:** 0.8.4  
 **Date:** 2026-12-28  
 **Status:** Draft  
 **Target Release:** Product UI MVP  
@@ -14,6 +14,11 @@ annotation rather than rewritten — see the `(Since 0.8.1: ...)` note under 0.8
 the status note under 0.7. Rewriting an entry would falsify the record of what the
 version actually changed.*
 
+- **0.8.4 (2026-12-28)** — **FR-76 (Industry selection for a run)**, from an
+  accepted `/prd-sync` patch. Industry names were accepted but their guidance
+  never reached the LLM, and an unknown name silently produced a generic
+  report. PR #69 fixed both; nothing in this document had said what the option
+  must do, so no audit could have caught it.
 - **0.8.3 (2026-12-28)** — NFR-17 and NFR-18 now describe the interface PR #54
   shipped: the Arango design system's teal and lime in place of a green ramp
   that belongs to no Arango palette, and a rail that is dark in both themes
@@ -1544,6 +1549,29 @@ older requirement, this section wins.
   list: a failed execution used to shift every later report onto the previous analysis's
   reason, which was invisible while the context held only a title and becomes a false
   statement once it carries the reason. Where no sound match exists, nothing is claimed.)*
+
+#### Industry Selection (v0.8.4)
+
+- **FR-76 (Industry selection for a run):** A user MUST be able to choose the industry an
+  agentic run reports for, from the command line and from the Python runner. The choice is a
+  built-in industry, one shipped with the platform, or the custom industry defined in the
+  project's `.graph-analytics/industry_vertical.json`. The chosen industry's guidance MUST be
+  included in the prompt that produces report insights. An unknown industry name MUST be
+  rejected with an error that lists the valid names, before any analysis runs; it MUST NOT
+  fall back to the generic industry. When no industry is chosen the run uses `generic`, which
+  adds no industry guidance, except that a schema recognised as chip design switches the run
+  to `eda_ic_design`. *(Implemented by PR #69. The choice is `gaai run-agentic --industry`
+  (`graph_analytics_ai/ai/cli.py:226`) or `AgenticWorkflowRunner(industry=...)`
+  (`graph_analytics_ai/ai/agents/runner.py:71`). `get_industry_prompt_with_custom`
+  (`graph_analytics_ai/ai/reporting/custom_verticals.py:140`) looks it up, project file first,
+  and raises for an unknown name (`graph_analytics_ai/ai/reporting/custom_verticals.py:199`)
+  while the runner is being built, so nothing has run. The guidance is added to the insight
+  prompt as an "Industry Context" section
+  (`graph_analytics_ai/ai/reporting/generator.py:1247`). The chip-design switch is made by the
+  reporting agent when a vertex collection name starts with `RTL_` or `FSM_`
+  (`graph_analytics_ai/ai/agents/specialized.py:1281`). Runs started from the product UI pass
+  no industry, so they follow the no-choice rule; this requirement does not ask for a choice
+  there.)*
 
 ---
 
