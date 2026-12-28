@@ -1254,8 +1254,7 @@ describes an output format, ignore that and use the one under "Your Analysis Tas
 
         prompt = f"""Analyze these {job.algorithm} results in the context of business objectives and provide actionable insights.
 
-{example_insights}
-{industry_context}
+{example_insights}{industry_context}
 
 # Business Context
 {business_context if business_context else "No business context provided"}
