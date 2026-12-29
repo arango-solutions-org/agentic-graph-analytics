@@ -1438,15 +1438,15 @@ older requirement, this section wins.
   *(Implemented: `_schema_observations_from_graph_profile`
   (`graph_analytics_ai/product/discovery.py:1084`) gathers the observations and
   `graph_analytics_ai/product/requirements_copilot.py` turns them into text.
-  `observe_types` (`:50`) reads entity and relationship types with their counts
+  `observe_types` (`:51`) reads entity and relationship types with their counts
   and leaves out types stored outside the profile's own graph, since a schema is
-  acquired per database. `suggest_algorithms` (`:106`) scopes each suggestion to
+  acquired per database. `suggest_algorithms` (`:114`) scopes each suggestion to
   an entity type and a relationship, using supported algorithms only, and
   suggests nothing where the endpoints are unknown.
-  `summarize_workspace_graphs` (`:151`) describes each named graph.
-  `schema_facts` (`:322`) attaches a provenance label to every statement, and
-  both the draft (`build_draft`, `:457`) and the stored labels
-  (`build_provenance`, `:502`) are built from it, so the two cannot disagree.
+  `summarize_workspace_graphs` (`:159`) describes each named graph.
+  `schema_facts` (`:330`) attaches a provenance label to every statement, and
+  both the draft (`build_draft`, `:465`) and the stored labels
+  (`build_provenance`, `:510`) are built from it, so the two cannot disagree.
   Points the schema analysis could not settle become an extra interview question.
   Counts come from the analyzer's `metadata.statistics`; `_type_statistics`
   (`graph_analytics_ai/ai/schema/acquire.py:822`) supplies the same block when

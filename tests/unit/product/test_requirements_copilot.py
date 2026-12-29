@@ -129,6 +129,19 @@ def test_types_stored_outside_the_graph_are_left_out():
     assert "PART_OF" not in draft.draft_brd
 
 
+def test_a_type_joining_several_pairs_gives_none_of_them_the_whole_count():
+    profile = _knowledge_graph()
+    profile.conceptual_schema["relationships"].append(
+        {"type": "KNOWS", "fromEntity": "Person", "toEntity": "Org"}
+    )
+
+    _, draft = _start(profile)
+
+    assert "KNOWS (Person→Person), " in draft.draft_brd
+    assert "KNOWS (Person→Org) " in draft.draft_brd
+    assert "WORKS_AT (Person→Org, 1,300)" in draft.draft_brd
+
+
 def test_suggestions_name_the_type_and_the_relationship():
     interview, draft = _start(_knowledge_graph())
 

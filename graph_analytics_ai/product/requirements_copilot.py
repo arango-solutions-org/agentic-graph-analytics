@@ -11,6 +11,7 @@ These are plain functions over stored records. Nothing here opens a connection.
 from __future__ import annotations
 
 import json
+from collections import Counter
 from typing import Any, Dict, Iterable, List, NamedTuple
 
 from .models import GraphProfile, GraphProfileStatus, RequirementInterview
@@ -77,6 +78,13 @@ def observe_types(profile: GraphProfile) -> Dict[str, Any]:
     ]
     if not entity_types and not relationship_types:
         return {}
+
+    # Counts are per type. Where one type joins several pairs of entity types,
+    # none of the pairs can claim the whole count.
+    times_listed = Counter(rel["type"] for rel in relationship_types)
+    for rel in relationship_types:
+        if times_listed[rel["type"]] > 1:
+            rel.pop("count", None)
 
     observed: Dict[str, Any] = {
         "entity_types": entity_types,
