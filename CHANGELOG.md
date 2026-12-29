@@ -19,6 +19,10 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   when asked to with `force_llm`. The graph profile shows what was unclear and whether the
   LLM resolved it. Only names, indexes, counts and type names are sent, never document
   values. The deployed bundle now includes `arangodb-schema-analyzer`, which this needs
+- The Requirements Copilot shows how many of each entity and relationship type a graph has,
+  suggests analyses for specific types ("PageRank on Person via KNOWS"), describes the other
+  graphs in the workspace, and marks where every statement in the draft came from. It asks
+  about anything the schema analysis could not settle
 
 - `AgenticWorkflowRunner(industry=...)` and `gaai run-agentic --industry` choose the
   industry vertical for a run: built-in, platform, or the project's own
