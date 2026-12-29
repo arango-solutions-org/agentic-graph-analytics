@@ -15,6 +15,10 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
 
 ### Added
 - Scheduled health probe for the deployed service, `scripts/healthz-probe.sh` (#37)
+- Schema discovery calls the configured LLM when the database leaves its types unclear, or
+  when asked to with `force_llm`. The graph profile shows what was unclear and whether the
+  LLM resolved it. Only names, indexes, counts and type names are sent, never document
+  values. The deployed bundle now includes `arangodb-schema-analyzer`, which this needs
 - Every row in the workspace's asset panel has a "More actions" button, so deleting a
   connection, graph profile or run, and retrying a run, no longer need a right-click
 
@@ -25,14 +29,6 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
 ### Changed
 - `run_async(enable_parallelism=False)` runs analyses and reports one at a time. It used
   to order the workflow steps but still run analyses side by side within one
-- A run deletes only the engine it started. On Arango Managed Platform it used to delete
-  every running engine first, and on self-managed deployments it took over a running
-  engine and then deleted it, even if someone else was using it. It now names those
-  engines in the log, leaves them alone and starts its own. **An engine left behind by a
-  crashed run is therefore no longer removed by the next one**; see
-  `docs/ENVIRONMENT_VARIABLES.md` for how to find and delete it.
-  `GAE_AUTO_CLEANUP_EXISTING=true` no longer deletes anything; `false` still refuses to
-  start while other engines are up, on Arango Managed Platform
 - The MCP tool `cleanup_engines` deletes only the engines named in the new `engine_ids`
   argument. It was meant to pick idle ones, but the platform does not report which
   engines are idle, so it never could
@@ -53,14 +49,19 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   bundle (#39); BYOC deploy config `arango-byoc.toml` restored (#35)
 - Contributing guide: a signed Contributor License Agreement is required before a
   pull request can merge (#53)
+- A run deletes only the engine it started. On Arango Managed Platform it used to delete
+  every running engine first, and on self-managed deployments it took over a running
+  engine and then deleted it, even if someone else was using it. It now names those
+  engines in the log, leaves them alone and starts its own. **An engine left behind by a
+  crashed run is therefore no longer removed by the next one**; see
+  `docs/ENVIRONMENT_VARIABLES.md` for how to find and delete it.
+  `GAE_AUTO_CLEANUP_EXISTING=true` no longer deletes anything; `false` still refuses to
+  start while other engines are up, on Arango Managed Platform
 
 ### Fixed
-- Analyses that run at the same time, two by default in a parallel workflow, deleted each
-  other's engines, and could each open a separate connection and lose track of the
-  engine. Analyses then failed or were retried. They now share one engine, and the last
-  to finish deletes it
-- `GAEOrchestrator(reuse_engine=True)` deleted its own engine before the second analysis
-  on Arango Managed Platform, and retried on an engine it had just deleted
+- Use cases built from a schema suggestion, and imported project bundles, no longer carry
+  an algorithm the engine does not implement. When another one is substituted, the
+  report's Overview says which was planned and which ran
 - MCP tools that failed on every call now work: `describe_graph` (for any graph with
   edges), `analyze_schema`, `list_epochs`, `query_executions` with a `status`, and, on
   self-managed deployments, `list_gae_engines` and `cleanup_engines`.
@@ -134,6 +135,12 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
 - `GAEOrchestrator.run_batch()` reported every successful analysis as failed. A finished
   analysis was left with the status `CLEANING_UP`; it now ends as `COMPLETED`, which is
   what the documentation says to check for
+- Analyses that run at the same time, two by default in a parallel workflow, deleted each
+  other's engines, and could each open a separate connection and lose track of the
+  engine. Analyses then failed or were retried. They now share one engine, and the last
+  to finish deletes it
+- `GAEOrchestrator(reuse_engine=True)` deleted its own engine before the second analysis
+  on Arango Managed Platform, and retried on an engine it had just deleted
 
 ### Removed
 - The `openai` and `anthropic` options of `create_llm_provider()`. Neither provider was
