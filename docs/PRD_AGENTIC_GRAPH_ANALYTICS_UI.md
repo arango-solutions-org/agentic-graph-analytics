@@ -552,7 +552,7 @@ version without losing prior context, audit trail, or domain.
 
 ### Workspace Management
 
-- **FR-1:** Users can create, view, update, archive, and export workspaces. *(Implemented: `PATCH /api/workspaces/{id}` for editable metadata + `POST /api/workspaces/{id}/archive` for soft-delete; the sidebar "New" and "Workspace" menus surface both (`frontend/src/components/workspace/AssetExplorer.tsx:263`), with the canvas right-click menu as an accelerator built from the same `buildWorkspaceActions` definition. Edit emits an audit diff per changed field; archive is idempotent and emits a typed lifecycle event.)*
+- **FR-1:** Users can create, view, update, archive, and export workspaces. *(Implemented: `PATCH /api/workspaces/{id}` for editable metadata + `POST /api/workspaces/{id}/archive` for soft-delete; the sidebar "New" and "Workspace" menus surface both (`frontend/src/components/workspace/AssetExplorer.tsx:280`), with the canvas right-click menu as an accelerator built from the same `buildWorkspaceActions` definition. Edit emits an audit diff per changed field; archive is idempotent and emits a typed lifecycle event.)*
 - **FR-2:** A workspace includes customer name, project name, environment, description, tags, and status.
 - **FR-3:** A workspace can have multiple connection profiles.
 - **FR-4:** A workspace can have multiple graph profiles.
@@ -584,7 +584,7 @@ version without losing prior context, audit trail, or domain.
 - **FR-6:** Connection profiles store non-secret descriptors and secret references.
 - **FR-7:** The backend can test database, graph inventory, and GAE access. *(Implemented:
   DB verification + named-graph inventory as before, plus a best-effort GAE reachability probe
-  — `ProductService._check_gae_access` in `graph_analytics_ai/product/connections.py:471`,
+  — `ProductService._check_gae_access` in `graph_analytics_ai/product/connections.py:469`,
   surfaced as `ConnectionVerificationResult.gae_status` and rendered by the `gaeStatus` block
   in `frontend/src/components/workspace/ConnectionProfileCanvas.tsx:136`. The probe never
   raises and never blocks the DB result. Note GAE credentials are deployment-wide env vars
@@ -597,7 +597,7 @@ version without losing prior context, audit trail, or domain.
   returned by the API or shown in the UI; unset variables degrade to empty strings so the form
   falls back to its own placeholders. *(Implemented: `GET /api/connections/defaults` in
   `graph_analytics_ai/product/api.py:211`; `ProductService.get_connection_defaults` in
-  `graph_analytics_ai/product/connections.py:282`; prefill effect ("Prefill from the deployment
+  `graph_analytics_ai/product/connections.py:280`; prefill effect ("Prefill from the deployment
   environment") in `frontend/src/components/workspace/CreateConnectionProfileOverlay.tsx:75`;
   tested in `tests/unit/product/test_get_connection_defaults.py`.)*
 - **FR-8b (Zero-config connect):** When the deployment's own environment
@@ -1038,7 +1038,7 @@ FR-31b/FR-31c and FR-34.
 
 ### Administration and Audit
 
-- **FR-53:** The system records audit events for create, update, approve, launch, publish, import, export, and delete/archive actions. *(Implemented: `approve_requirement_version`, `export_workspace_bundle`, and `import_workspace_bundle` audit events sit alongside the pre-existing create/update/launch/publish/archive events. Deletion is the one operation that leaves no surviving record of itself, so any hard delete MUST audit before removing. Four paths hard-delete: `delete_connection_profile` (`graph_analytics_ai/product/connections.py:165`), `delete_graph_profile` (`graph_analytics_ai/product/service.py:586`), the `delete_workflow_run` cascade (`graph_analytics_ai/product/service.py:478`) and the retention sweep (`graph_analytics_ai/product/retention.py:138`); `archive_workspace` is a soft delete. All four go through one shared helper, `_audited_delete` (`graph_analytics_ai/product/audit.py:53`), which writes the audit event BEFORE removing anything, then writes a `<action>_failed` event and re-raises if the delete fails — so the log corrects itself rather than over-claiming, keeping NFR-19 satisfied. A cascade additionally gets an `<action>_completed` event carrying the actual counts, which it only knows afterwards. The ordering is pinned by tests that fail against the previous implementation, not merely pass against this one (`tests/unit/product/test_fr53_audit_before_delete.py:64`).)*
+- **FR-53:** The system records audit events for create, update, approve, launch, publish, import, export, and delete/archive actions. *(Implemented: `approve_requirement_version`, `export_workspace_bundle`, and `import_workspace_bundle` audit events sit alongside the pre-existing create/update/launch/publish/archive events. Deletion is the one operation that leaves no surviving record of itself, so any hard delete MUST audit before removing. Four paths hard-delete: `delete_connection_profile` (`graph_analytics_ai/product/connections.py:163`), `delete_graph_profile` (`graph_analytics_ai/product/service.py:586`), the `delete_workflow_run` cascade (`graph_analytics_ai/product/service.py:478`) and the retention sweep (`graph_analytics_ai/product/retention.py:138`); `archive_workspace` is a soft delete. All four go through one shared helper, `_audited_delete` (`graph_analytics_ai/product/audit.py:53`), which writes the audit event BEFORE removing anything, then writes a `<action>_failed` event and re-raises if the delete fails — so the log corrects itself rather than over-claiming, keeping NFR-19 satisfied. A cascade additionally gets an `<action>_completed` event carrying the actual counts, which it only knows afterwards. The ordering is pinned by tests that fail against the previous implementation, not merely pass against this one (`tests/unit/product/test_fr53_audit_before_delete.py:64`).)*
 - **FR-54:** Admins can configure retention for drafts, runs, documents, report
   snapshots, and audit logs. *(Implemented. UI: a "Retention" admin canvas
   (`frontend/src/components/workspace/RetentionAdminCanvas.tsx:52`), reached
@@ -1520,7 +1520,7 @@ older requirement, this section wins.
   (FR-17*). *(Implemented. Entry point `POST
   /api/workspaces/{workspace_id}/autonomous-analysis` → `ProductService.autonomous_analysis`
   (`graph_analytics_ai/product/service.py:922`), reachable from the sidebar Analyze group
-  (`isStartingAutonomousAnalysis`, `frontend/src/components/workspace/AssetExplorer.tsx:289`);
+  (`isStartingAutonomousAnalysis`, `frontend/src/components/workspace/AssetExplorer.tsx:306`);
   the brief is built from the observed schema by `_build_autonomous_brief`
   (`graph_analytics_ai/product/service.py:1031`); use cases are planned from real collection
   counts and relationship types by `plan_use_cases`
@@ -1803,7 +1803,7 @@ older requirement, this section wins.
   (`graph_analytics_ai/product/fastapi_app.py:250`, `_dispatch_as_caller`); a user without
   access gets 403 naming the database, a request without a login 401. On the platform the
   zero-config connect flow lists the databases the signed-in user can use
-  (`_list_platform_user_databases`, `graph_analytics_ai/product/connections.py:331`) and the UI
+  (`_list_platform_user_databases`, `graph_analytics_ai/product/connections.py:329`) and the UI
   creates a `platform_login` profile (`frontend/src/lib/product-api/client.ts:1583`). (c)
   done: starting a run records who started it (`STARTED_BY_KEY`,
   `graph_analytics_ai/product/service.py:1196`) and the supervisor opens the run's graph as
