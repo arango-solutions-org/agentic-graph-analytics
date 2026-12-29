@@ -1,7 +1,7 @@
 # Product Requirements Document: Agentic Graph Analytics UI
 
-**Version:** 0.8.4  
-**Date:** 2026-12-28  
+**Version:** 0.8.5  
+**Date:** 2026-12-29  
 **Status:** Draft  
 **Target Release:** Product UI MVP  
 **Related Document:** [Agentic Graph Analytics UI Vision](UI_PRODUCT_VISION.md)
@@ -14,6 +14,9 @@ annotation rather than rewritten — see the `(Since 0.8.1: ...)` note under 0.8
 the status note under 0.7. Rewriting an entry would falsify the record of what the
 version actually changed.*
 
+- **0.8.5 (2026-12-29)** — NFR-23 and FR-5a are implemented: every asset row in
+  the sidebar has a "More actions" button, so no delete or retry depends on
+  right-click any more. Requirement text unchanged; only the note.
 - **0.8.4 (2026-12-28)** — **FR-76 (Industry selection for a run)** added, from
   an accepted `/prd-sync` patch. PR #69 made the chosen industry's guidance reach
   the prompt that writes report insights; before it, the name only selected
@@ -1760,28 +1763,23 @@ older requirement, this section wins.
   be the only route to an action the user needs next; a collapse default that
   depends on loaded state MUST be derived at render time, since the workspace
   loads after first render.
-  *(PARTIAL — tracked as a drift alert on FR-5a. Done:
+  *(Implemented:
   `frontend/src/components/workspace/AssetExplorer.tsx` — `primaryActions` puts
   six verbs on their rows (Discover graph, Verify, Start copilot, Reopen
-  copilot, Start, Publish), `GROUPS` organises the panel by role, and the Setup
-  collapse default is derived per render, open while no graph is active because
-  that is where Discover graph lives. The workspace-level verbs now live in the
-  sidebar "New" and "Workspace" menus rather than the canvas header, built from
-  one `buildWorkspaceActions` definition the canvas menu also composes. Not yet
-  done, still reachable from the sidebar row only by right-click: delete
-  connection profile (FR-5a), delete graph profile, delete run, and retry. The
-  canvas header does carry all four once the object is selected — it renders
-  `buildAssetMenuItems` as buttons (`ObjectActionBar`,
+  copilot, Start, Publish), and every row carries a "More actions" button
+  (`AssetRow`, `.asset-row-more`) that is always shown and opens the same menu
+  right-click does, so delete connection profile (FR-5a), delete graph profile,
+  delete run and retry no longer need a right-click. Row verbs stay capped at
+  two; the rest sit behind that button. `GROUPS` organises the panel by role,
+  and the Setup collapse default is derived per render, open while no graph is
+  active because that is where Discover graph lives. The workspace-level verbs
+  live in the sidebar "New" and "Workspace" menus, built from one
+  `buildWorkspaceActions` definition the canvas menu also composes. The canvas
+  header renders `buildAssetMenuItems` as buttons (`ObjectActionBar`,
   `frontend/src/components/workspace/WorkspaceShell.tsx:702`), the same builder
-  the context menu uses — so these are PARTIAL, not absent. Row actions are
-  deliberately capped at two, so the destructive ones need an overflow on the
-  row. Measured
-  before any of this: 32 actions reachable only by right-click, and a panel that
-  had to instruct "Left-click selects. Right-click opens object actions." FR-1
-  and FR-13 closed in PR #28; their notes now cite the visible surface. FR-5a
-  remains PARTIAL: the capability is reachable from the canvas header once the
-  object is selected, but the sidebar row still offers delete only on
-  right-click, which needs a row overflow control.)*
+  both menus use. Measured before any of this: 32 actions reachable only by
+  right-click, and a panel that had to instruct "Left-click selects.
+  Right-click opens object actions.")*
 - **NFR-24 (Platform login, no baked password):** On the Arango platform the
   gateway forwards each signed-in user's login and the platform injects the cluster endpoint
   (`ARANGO_DEPLOYMENT_ENDPOINT`), its CA (`ARANGO_DEPLOYMENT_CA`) and an integration sidecar
