@@ -25,6 +25,14 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
 ### Changed
 - `run_async(enable_parallelism=False)` runs analyses and reports one at a time. It used
   to order the workflow steps but still run analyses side by side within one
+- A run deletes only the engine it started. On Arango Managed Platform it used to delete
+  every running engine first, and on self-managed deployments it took over a running
+  engine and then deleted it, even if someone else was using it. It now names those
+  engines in the log, leaves them alone and starts its own. **An engine left behind by a
+  crashed run is therefore no longer removed by the next one**; see
+  `docs/ENVIRONMENT_VARIABLES.md` for how to find and delete it.
+  `GAE_AUTO_CLEANUP_EXISTING=true` no longer deletes anything; `false` still refuses to
+  start while other engines are up, on Arango Managed Platform
 - The MCP tool `cleanup_engines` deletes only the engines named in the new `engine_ids`
   argument. It was meant to pick idle ones, but the platform does not report which
   engines are idle, so it never could
@@ -47,6 +55,12 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   pull request can merge (#53)
 
 ### Fixed
+- Analyses that run at the same time, two by default in a parallel workflow, deleted each
+  other's engines, and could each open a separate connection and lose track of the
+  engine. Analyses then failed or were retried. They now share one engine, and the last
+  to finish deletes it
+- `GAEOrchestrator(reuse_engine=True)` deleted its own engine before the second analysis
+  on Arango Managed Platform, and retried on an engine it had just deleted
 - MCP tools that failed on every call now work: `describe_graph` (for any graph with
   edges), `analyze_schema`, `list_epochs`, `query_executions` with a `status`, and, on
   self-managed deployments, `list_gae_engines` and `cleanup_engines`.
