@@ -1,6 +1,6 @@
 # Product Requirements Document: Agentic Graph Analytics UI
 
-**Version:** 0.8.8  
+**Version:** 0.8.9  
 **Date:** 2026-12-29  
 **Status:** Draft  
 **Target Release:** Product UI MVP  
@@ -14,6 +14,9 @@ annotation rather than rewritten — see the `(Since 0.8.1: ...)` note under 0.8
 the status note under 0.7. Rewriting an entry would falsify the record of what the
 version actually changed.*
 
+- **0.8.9 (2026-12-29)** — NFR-21's note covers images: they are imported, and
+  packaging refuses one that would miss the mount path. NFR-18's note names the
+  one logo that is left. No requirement changed.
 - **0.8.8 (2026-12-29)** — NFR-24's note: engine jobs that use the signed-in
   user's login are coded, but not yet verified on a platform, so it stays
   PARTIAL. No requirement changed.
@@ -561,7 +564,7 @@ version without losing prior context, audit trail, or domain.
 
 ### Workspace Management
 
-- **FR-1:** Users can create, view, update, archive, and export workspaces. *(Implemented: `PATCH /api/workspaces/{id}` for editable metadata + `POST /api/workspaces/{id}/archive` for soft-delete; the sidebar "New" and "Workspace" menus surface both (`frontend/src/components/workspace/AssetExplorer.tsx:280`), with the canvas right-click menu as an accelerator built from the same `buildWorkspaceActions` definition. Edit emits an audit diff per changed field; archive is idempotent and emits a typed lifecycle event.)*
+- **FR-1:** Users can create, view, update, archive, and export workspaces. *(Implemented: `PATCH /api/workspaces/{id}` for editable metadata + `POST /api/workspaces/{id}/archive` for soft-delete; the sidebar "New" and "Workspace" menus surface both (`frontend/src/components/workspace/AssetExplorer.tsx:270`), with the canvas right-click menu as an accelerator built from the same `buildWorkspaceActions` definition. Edit emits an audit diff per changed field; archive is idempotent and emits a typed lifecycle event.)*
 - **FR-2:** A workspace includes customer name, project name, environment, description, tags, and status.
 - **FR-3:** A workspace can have multiple connection profiles.
 - **FR-4:** A workspace can have multiple graph profiles.
@@ -916,7 +919,7 @@ FR-31b/FR-31c and FR-34.
   use-case generation, rather than a chain implying a dependency that does not
   exist. Sequential AGENTIC mode is unchanged, pinned by a test.)*
 - **FR-35:** Each node displays status: pending, running, completed, failed, skipped, or paused.
-- **FR-36:** Selecting a node opens step details, including agent name, inputs, outputs, warnings, errors, timing, retry count, checkpoint ID, and cost metadata when available. *(Implemented: fixed a raw/camelCase field-name mismatch where the frontend read nonexistent `artifact_count`/`warning_count`/`error_count` fields instead of the backend's real `artifact_refs`/`warnings`/`errors` arrays — those counts were silently `undefined` in production. `mapWorkflowNode` in `frontend/src/lib/product-api/client.ts:1729` now derives counts from the real arrays and passes through agent name, timing, retry count, checkpoint ID, inputs, outputs, and cost; rendered in `FloatingDetailPanel` via `frontend/src/components/workspace/WorkspaceCanvas.tsx:559`. Verified in a browser against demo data.)*
+- **FR-36:** Selecting a node opens step details, including agent name, inputs, outputs, warnings, errors, timing, retry count, checkpoint ID, and cost metadata when available. *(Implemented: fixed a raw/camelCase field-name mismatch where the frontend read nonexistent `artifact_count`/`warning_count`/`error_count` fields instead of the backend's real `artifact_refs`/`warnings`/`errors` arrays — those counts were silently `undefined` in production. `mapWorkflowNode` in `frontend/src/lib/product-api/client.ts:1732` now derives counts from the real arrays and passes through agent name, timing, retry count, checkpoint ID, inputs, outputs, and cost; rendered in `FloatingDetailPanel` via `frontend/src/components/workspace/WorkspaceCanvas.tsx:567`. Verified in a browser against demo data.)*
 - **FR-37:** Step details link to produced artifacts, including requirement versions, use cases, templates, executions, result collections, and reports. *(Implemented. Two halves were missing. (1) Nothing in the product code ever wrote `WorkflowStep.artifact_refs` — only tests did — so every step of every real run reported "Artifacts: 0"; the field was test-only, which the drift policy calls deceptive. `ProductService._derive_step_artifact_refs` (`graph_analytics_ai/product/service.py`) now derives refs from the run's own record, keyed by canonical step id, since FR-31a fixes which step produces which artifact kind. Deriving at read time rather than backfilling means runs completed before this existed also link correctly, and explicitly stored refs always win so a future executor recording real per-step provenance is not second-guessed. Reports and executions are matched via their own `run_id` back-reference, because the run's `report_ids` is not reliably populated — the seeded AdTech run has ten reports and an empty `report_ids` — and reports carry their title as the ref label so the panel shows names, not UUIDs. (2) `resolveArtifactAsset` (`frontend/src/lib/product-api/client.ts`) maps a ref `type` to a workspace asset: per-record types (`report`, `graph_profile`, `connection_profile`, `source_document`, `run`) match by id, while the synthetic singletons (Requirements, Use Cases & Templates, Analysis Catalog) match by kind — their asset ids are workspace-scoped strings that never equal a record id. `WorkspaceCanvas` takes a `canOpenArtifact` predicate separately from the `onOpenArtifact` action so render stays side-effect free, and an unroutable ref stays plain text rather than becoming a control that does nothing. Opening a `requirement_version` also points the Requirements canvas dropdown at that version, since Requirements is one consolidated row.)*
 - **FR-38:** Failed or paused nodes expose supported recovery actions such as retry, resume, cancel, or open logs.
 - **FR-39:** The visualizer can be implemented with polling for MVP and must not require WebSocket/SSE delivery.
@@ -948,7 +951,7 @@ FR-31b/FR-31c and FR-34.
 
 > **Scope note for FR-45..FR-48.** These four are reachable end-to-end from the
 > product: the Assets panel carries an always-present "Analysis Catalog" row
-> (`frontend/src/lib/product-api/client.ts:1557`) that opens
+> (`frontend/src/lib/product-api/client.ts:1560`) that opens
 > `AnalysisCatalogCanvas`
 > (`frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:25`), which
 > browses epochs/executions, filters them server-side, compares a selection, and
@@ -981,7 +984,7 @@ FR-31b/FR-31c and FR-34.
   (`ensure_persistent_indexes`, `graph_analytics_ai/product/storage/arangodb.py:208`). The
   filter bar above "Executions" in
   `frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:166` drives it server-side via
-  `listAnalysisExecutions` (`frontend/src/lib/product-api/client.ts:378`), which omits blank
+  `listAnalysisExecutions` (`frontend/src/lib/product-api/client.ts:379`), which omits blank
   filters — a present-but-empty filter is a real constraint server-side and would match
   nothing. Filter options are derived from the workspace's own executions rather than
   hard-coded. Verified in a browser: selecting an algorithm narrowed the table from 3 rows to
@@ -991,7 +994,7 @@ FR-31b/FR-31c and FR-34.
   (`graph_analytics_ai/product/service.py:2279`) returns the ID chain plus the matching report
   and execution records; the "Trace" action per execution row renders it as an ordered
   "Lineage" trail in `frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:380` via
-  `getAnalysisLineage` (`frontend/src/lib/product-api/client.ts:416`). Template and use case
+  `getAnalysisLineage` (`frontend/src/lib/product-api/client.ts:417`). Template and use case
   render as IDs — the trail states this inline — until their product entities ship.)*
 - **FR-48:** Users can compare executions across epochs. *(Implemented:
   `ProductService.compare_analysis_executions` (`graph_analytics_ai/product/service.py:2236`)
@@ -1009,7 +1012,7 @@ FR-31b/FR-31c and FR-34.
   "Import Dictionary" control on the Use Cases & Templates canvas
   (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:438`), posting
   through `importVerticalProject`
-  (`frontend/src/lib/product-api/client.ts:359`). The picker accepts `.yaml`,
+  (`frontend/src/lib/product-api/client.ts:360`). The picker accepts `.yaml`,
   `.yml`, and `.json`; the extension only chooses which parser is tried first,
   since the reader handles both. On success the canvas reports the vertical,
   project name, and per-kind counts, and surfaces any degradation warnings
@@ -1053,7 +1056,7 @@ FR-31b/FR-31c and FR-34.
   (`frontend/src/components/workspace/RetentionAdminCanvas.tsx:52`), reached
   from a consolidated workspace-level Assets row, exposes an enable toggle plus
   all five windows, and runs the sweep through
-  `applyRetentionPolicy` (`frontend/src/lib/product-api/client.ts:348`).
+  `applyRetentionPolicy` (`frontend/src/lib/product-api/client.ts:349`).
 
   The UI preserves the backend's safety posture rather than re-deciding it.
   Only the windows the admin actually edited are sent, so a partial edit cannot
@@ -1150,7 +1153,7 @@ older requirement, this section wins.
   `_escalation_is_settled` (`:687`) stops such a guess from being served from the cache
   once an LLM is available. The graph profile canvas lists what was unclear, whether an LLM
   resolved it, and the collections reconciliation added back (`SchemaEscalationCard`,
-  `frontend/src/components/workspace/GraphProfileCanvas.tsx:144`). `force_llm` is a query or
+  `frontend/src/components/workspace/GraphProfileCanvas.tsx:147`). `force_llm` is a query or
   body argument of the discovery API and a checkbox in the discovery overlay. The deployed
   bundle and CI install the analyzer; before 0.8.6 neither did, so a deployed instance used
   only the heuristic tier. Not verified against a live model.)*
@@ -1236,9 +1239,9 @@ older requirement, this section wins.
 
   *(Implemented. UI: the graph profile canvas renders a deployment badge that names the tenant
   key when multitenancy is inferred (`ShardingBadge`,
-  `frontend/src/components/workspace/GraphProfileCanvas.tsx:171`), a "Sharding & Tenancy" card
+  `frontend/src/components/workspace/GraphProfileCanvas.tsx:174`), a "Sharding & Tenancy" card
   with shard count, replication factor, shard keys, SmartGraph attributes, and satellite
-  collections (`:190`), and the detector's own warning text above the fold. Per (b), launching
+  collections (`:193`), and the detector's own warning text above the fold. Per (b), launching
   a run on a tenant-sharded deployment is intercepted by `CrossTenantRunConfirmationOverlay`
   (`frontend/src/components/workspace/CrossTenantRunConfirmationOverlay.tsx:18`), wired at
   `frontend/src/components/workspace/WorkspaceShell.tsx:1702`. It warns and asks rather than
@@ -1321,7 +1324,7 @@ older requirement, this section wins.
   changed — the UI MUST make the active profile visible rather than implying the newest
   connection is in use. *(Implemented: `ProductService.set_active_graph_profile`,
   `graph_analytics_ai/product/service.py:329`; selector fed from `selectableGraphProfiles` at
-  `frontend/src/components/workspace/WorkspaceShell.tsx:788`. The final clause is written from
+  `frontend/src/components/workspace/WorkspaceShell.tsx:789`. The final clause is written from
   an observed support question: a second connection profile was added and the UI was reported
   as "staying on" the first graph, which is this requirement working as designed.)*
 - **FR-68 (Workspace GraphSet):** A new workspace-level entity
@@ -1538,7 +1541,7 @@ older requirement, this section wins.
   (FR-17*). *(Implemented. Entry point `POST
   /api/workspaces/{workspace_id}/autonomous-analysis` → `ProductService.autonomous_analysis`
   (`graph_analytics_ai/product/service.py:930`), reachable from the sidebar Analyze group
-  (`isStartingAutonomousAnalysis`, `frontend/src/components/workspace/AssetExplorer.tsx:306`);
+  (`isStartingAutonomousAnalysis`, `frontend/src/components/workspace/AssetExplorer.tsx:296`);
   the brief is built from the observed schema by `_build_autonomous_brief`
   (`graph_analytics_ai/product/service.py:1039`); use cases are planned from real collection
   counts and relationship types by `plan_use_cases`
@@ -1619,7 +1622,7 @@ older requirement, this section wins.
   `ai/execution/executor.py`); "Delete Run", which hid a row locally while claiming an
   irreversible action (closed: `delete_workflow_run`,
   `graph_analytics_ai/product/service.py:486`, wired through `deleteWorkflowRun`
-  (`frontend/src/components/workspace/useWorkspaceData.ts:764`)); demo fixtures left in place
+  (`frontend/src/components/workspace/useWorkspaceData.ts:765`)); demo fixtures left in place
   when a workspace failed to load, so a live connection profile appeared deleted; FR-37's
   `artifact_refs` written only by tests, so every step reported "Artifacts: 0";
   `sweep_orphan_runs` catching AttributeError and returning `[]` on every startup because
@@ -1660,7 +1663,9 @@ older requirement, this section wins.
   `arango-byoc.toml`) refuses, at pre-flight, a bundle whose baked prefix or
   asset prefix disagrees with the target mount path — a bundle built for one
   instance would otherwise load a neighbouring service's assets rather than 404
-  honestly.)*
+  honestly. Images are imported, because Next adds the prefix to an imported
+  file's URL but not to a `"/…"` string; `scripts/platform/package.sh` refuses a
+  bundle whose scripts name an image outside the prefix.)*
 - **NFR-22 (Fail to start, not to serve):** A deployed instance that cannot
   reach its configuration MUST refuse to start, naming what is missing, rather
   than starting and answering errors. The platform supplies no configuration
@@ -1766,8 +1771,7 @@ older requirement, this section wins.
   mode and lime with dark text in dark mode; (2) `--aga-panel` (elevated: rows,
   menus, overlays) and `--aga-panel-soft` (recessed: tables, code blocks) must
   stay distinct per theme, or rows disappear into what holds them. The rail being
-  dark in both themes, the white-wordmark `arango-logo.png` is the only logo
-  shown; `arango-logo-light.png` stays in the markup, hidden by CSS.)*
+  dark in both themes, the white-wordmark `arango-logo.png` is the only logo.)*
 - **NFR-23 (Reachable capability):** A capability a user cannot find is not
   delivered. Every action a requirement grants MUST be reachable without knowing
   to right-click: the object it applies to MUST offer it directly, on hover and
@@ -1794,7 +1798,7 @@ older requirement, this section wins.
   live in the sidebar "New" and "Workspace" menus, built from one
   `buildWorkspaceActions` definition the canvas menu also composes. The canvas
   header renders `buildAssetMenuItems` as buttons (`ObjectActionBar`,
-  `frontend/src/components/workspace/WorkspaceShell.tsx:702`), the same builder
+  `frontend/src/components/workspace/WorkspaceShell.tsx:703`), the same builder
   both menus use. Measured before any of this: 32 actions reachable only by
   right-click, and a panel that had to instruct "Left-click selects.
   Right-click opens object actions.")*
@@ -1822,7 +1826,7 @@ older requirement, this section wins.
   access gets 403 naming the database, a request without a login 401. On the platform the
   zero-config connect flow lists the databases the signed-in user can use
   (`_list_platform_user_databases`, `graph_analytics_ai/product/connections.py:330`) and the UI
-  creates a `platform_login` profile (`frontend/src/lib/product-api/client.ts:1599`). (c)
+  creates a `platform_login` profile (`frontend/src/lib/product-api/client.ts:1602`). (c)
   done: starting a run records who started it (`STARTED_BY_KEY`,
   `graph_analytics_ai/product/service.py:1202`) and the supervisor opens the run's graph as
   that user (`open_as_platform_user`,
