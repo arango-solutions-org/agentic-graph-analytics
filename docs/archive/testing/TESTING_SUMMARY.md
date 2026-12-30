@@ -82,7 +82,7 @@ All unit tests use mocks to test functionality without requiring real database c
 **Unit tests with mocks are sufficient for library code.**
 
 End-to-end testing should be performed:
-- By the consuming projects (`psi-graph-analytics`, etc.) when they migrate
+- By the consuming projects (`investigator-network`, etc.) when they migrate
 - In staging/production environments with real infrastructure
 - As part of integration testing in the actual deployment environment
 

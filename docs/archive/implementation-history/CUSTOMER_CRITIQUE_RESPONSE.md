@@ -120,20 +120,20 @@ This is a classic software quality issue. The library had:
 ```python
 # Option 1: User provides explicit guidance (best)
 runner = AgenticWorkflowRunner(
- graph_name="premion_graph",
+ graph_name="adtech_graph",
  core_collections=["advertisers", "campaigns", "creatives"],
  satellite_collections=["metadata_logs", "audit_trails"]
 )
 
 # Option 2: Library makes automatic decisions (fallback)
 runner = AgenticWorkflowRunner(
- graph_name="premion_graph"
+ graph_name="adtech_graph"
  # No collections specified - uses heuristics
 )
 ```
 
 **Why this is correct:**
-1. **User knows their domain** - Premion knows what's "core" vs "satellite" better than any algorithm
+1. **User knows their domain** - the ad-tech team knows what's "core" vs "satellite" better than any algorithm
 2. **Automatic fallback works** - If user doesn't specify, library makes reasonable guesses
 3. **Flexibility** - Different use cases might define "core" differently
 
@@ -250,7 +250,7 @@ This is **valuable quality assurance** that caught real issues before they becam
  - Created comprehensive smoke tests
  - Verified all integrations work
 
-### For Customer Projects (Premion)
+### For Customer Projects (Ad-Tech)
 
 1. **Your integration approach is correct**
  - Passing `core_collections` and `satellite_collections` is the right way
@@ -262,9 +262,9 @@ This is **valuable quality assurance** that caught real issues before they becam
 
 3. **Current usage should work perfectly**
  ```python
- # Your Premion setup (CORRECT)
+ # Your ad-tech setup (CORRECT)
  runner = AgenticWorkflowRunner(
- graph_name="premion_graph",
+ graph_name="adtech_graph",
  core_collections=[
  "advertisers", "campaigns", "creatives", 
  "devices", "geos", "content"

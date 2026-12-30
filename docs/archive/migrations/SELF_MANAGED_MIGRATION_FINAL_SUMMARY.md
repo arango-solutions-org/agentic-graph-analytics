@@ -7,7 +7,7 @@
 
 ## Implementation Complete
 
-Successfully migrated and implemented all 12 general-purpose methods from `psi-graph-analytics` to the `graph-analytics-ai` library.
+Successfully migrated and implemented all 12 general-purpose methods from `investigator-network` to the `graph-analytics-ai` library.
 
 ---
 
@@ -54,9 +54,9 @@ Successfully migrated and implemented all 12 general-purpose methods from `psi-g
  - Complete workflow example
 
 **Planning Documents:**
-- `PSI_MIGRATION_PLAN.md` - Original migration plan
-- `PSI_MIGRATION_COMPLETE.md` - Implementation summary
-- `PSI_MIGRATION_FINAL_SUMMARY.md` - This document
+- `SELF_MANAGED_MIGRATION_PLAN.md` - Original migration plan
+- `SELF_MANAGED_MIGRATION_COMPLETE.md` - Implementation summary
+- `SELF_MANAGED_MIGRATION_FINAL_SUMMARY.md` - This document
 
 ---
 
@@ -109,7 +109,7 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 ## Key Features
 
 ### 1. Backward Compatibility
-- All methods maintain same API as original `psi-graph-analytics` implementation
+- All methods maintain same API as original `investigator-network` implementation
 - Existing code can migrate with minimal changes
 - Methods available via connection class or as standalone functions
 
@@ -142,9 +142,9 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 - `tests/test_export.py` (13 tests, ~250 lines)
 - `docs/RESULT_MANAGEMENT_API.md` (API documentation)
 - `docs/RESULT_MANAGEMENT_EXAMPLES.md` (Usage examples)
-- `PSI_MIGRATION_PLAN.md` (Planning document)
-- `PSI_MIGRATION_COMPLETE.md` (Implementation summary)
-- `PSI_MIGRATION_FINAL_SUMMARY.md` (This document)
+- `SELF_MANAGED_MIGRATION_PLAN.md` (Planning document)
+- `SELF_MANAGED_MIGRATION_COMPLETE.md` (Implementation summary)
+- `SELF_MANAGED_MIGRATION_FINAL_SUMMARY.md` (This document)
 
 ### Modified Files
 - `graph_analytics_ai/gae_connection.py` (added 12 methods + get_db())
@@ -152,7 +152,7 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 
 ---
 
-## Next Steps for psi-graph-analytics Migration
+## Next Steps for investigator-network Migration
 
 1. **Update Dependencies**
  ```bash
@@ -186,7 +186,7 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 - Documentation complete (API docs + examples)
 - Backward compatibility maintained
 - No breaking changes for existing code
-- Ready for psi-graph-analytics migration
+- Ready for investigator-network migration
 
 ---
 
@@ -202,5 +202,5 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 
 **Status:** **COMPLETE - Ready for Production Use**
 
-All functionality has been successfully migrated, tested, and documented. The library is ready for use by `psi-graph-analytics` and other projects.
+All functionality has been successfully migrated, tested, and documented. The library is ready for use by `investigator-network` and other projects.
 

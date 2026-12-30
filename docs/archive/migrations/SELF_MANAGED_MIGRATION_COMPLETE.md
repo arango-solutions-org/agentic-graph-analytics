@@ -7,7 +7,7 @@
 
 ## Summary
 
-Successfully migrated 12 general-purpose methods from `psi-graph-analytics/scripts/genai_gae_connection.py` to the `graph-analytics-ai` library. The functionality is organized into three new modules and integrated into the `GenAIGAEConnection` class for backward compatibility.
+Successfully migrated 12 general-purpose methods from `investigator-network/scripts/genai_gae_connection.py` to the `graph-analytics-ai` library. The functionality is organized into three new modules and integrated into the `GenAIGAEConnection` class for backward compatibility.
 
 ---
 
@@ -45,7 +45,7 @@ Methods:
 ## Integration
 
 ### Backward Compatibility
-All methods have been added to the `GenAIGAEConnection` class, maintaining the same API as the original `psi-graph-analytics` implementation. Methods delegate to the module functions for better code organization.
+All methods have been added to the `GenAIGAEConnection` class, maintaining the same API as the original `investigator-network` implementation. Methods delegate to the module functions for better code organization.
 
 ### Module Exports
 The new modules are exported in `__init__.py`:
@@ -133,8 +133,8 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
    - Create usage examples
    - Update main README.md with new functionality
 
-3. **psi-graph-analytics Migration**
-   - Update `psi-graph-analytics` to use library
+3. **investigator-network Migration**
+   - Update `investigator-network` to use library
    - Replace local `genai_gae_connection.py` imports
    - Test all existing workflows
 
@@ -146,8 +146,8 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 - `graph_analytics_ai/results.py` (7 methods)
 - `graph_analytics_ai/queries.py` (3 methods)
 - `graph_analytics_ai/export.py` (2 methods)
-- `PSI_MIGRATION_PLAN.md` (planning document)
-- `PSI_MIGRATION_COMPLETE.md` (this file)
+- `SELF_MANAGED_MIGRATION_PLAN.md` (planning document)
+- `SELF_MANAGED_MIGRATION_COMPLETE.md` (this file)
 
 ### Modified Files
 - `graph_analytics_ai/gae_connection.py` (added 12 methods + get_db())
@@ -157,7 +157,7 @@ export.export_results_to_csv(db, 'pagerank_results', 'output.csv')
 
 ## Notes
 
-- All methods maintain backward compatibility with original `psi-graph-analytics` API
+- All methods maintain backward compatibility with original `investigator-network` API
 - Methods can be used via connection class or as standalone functions
 - Proper logging replaces print statements
 - Type hints included for better IDE support

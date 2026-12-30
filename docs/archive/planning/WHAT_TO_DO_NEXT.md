@@ -11,7 +11,7 @@
 
 ## The Three Improvements
 
-All three improvements from `dnb_gae` are **already in the code**, but we need to verify they work:
+All three improvements from `entity-resolution-gae` are **already in the code**, but we need to verify they work:
 
 ### 1. `.env` File Loading Priority
 -  **Code:** Implemented (checks current directory first)

@@ -13,9 +13,9 @@
 
 This library provides a unified interface for orchestrating ArangoDB Graph Analytics Engine (GAE) operations across multiple deployment models. It was extracted from three projects that had overlapping functionality:
 
-1. **dnb_er** - Dun & Bradstreet Entity Resolution (AMP deployment)
-2. **matpriskollen** - Consumer behavior analytics (AMP deployment)
-3. **psi-graph-analytics** - CRO investigator network analysis (self-managed deployment)
+1. **entity-resolution** - Business entity resolution (AMP deployment)
+2. **consumer-analytics** - Consumer behavior analytics (AMP deployment)
+3. **investigator-network** - Investigator network analysis (self-managed deployment)
 
 ### 1.2 Key Objectives
 
@@ -62,8 +62,8 @@ This library provides a unified interface for orchestrating ArangoDB Graph Analy
 - Cost tracking based on engine size and runtime
 
 **Projects Using AMP:**
-- dnb_er
-- matpriskollen
+- entity-resolution
+- consumer-analytics
 
 ### 2.2 Self-Managed (GenAI Platform)
 
@@ -78,7 +78,7 @@ This library provides a unified interface for orchestrating ArangoDB Graph Analy
 - No cost tracking (on-premises deployment)
 
 **Projects Using Self-Managed:**
-- psi-graph-analytics
+- investigator-network
 
 ---
 
@@ -515,9 +515,9 @@ current version is 3.1.0. See the [Changelog](../../CHANGELOG.md).*
 
 ### 11.1 Source Projects
 
-- **dnb_er:** Entity resolution for Dun & Bradstreet data
-- **matpriskollen:** Consumer behavior analytics platform
-- **psi-graph-analytics:** CRO investigator network analysis
+- **entity-resolution:** Business entity resolution
+- **consumer-analytics:** Consumer behavior analytics platform
+- **investigator-network:** Investigator network analysis
 
 ### 11.2 Documentation
 

@@ -363,7 +363,7 @@ class TestIntegration_BugFixes:
                 algorithm=AlgorithmType.WCC, parameters={}  # Correct field name
             ),
             config=TemplateConfig(
-                graph_name="premion_graph",
+                graph_name="adtech_graph",
                 vertex_collections=["Device", "IP"],
                 edge_collections=["device_to_ip"],
                 engine_size=EngineSize.SMALL,

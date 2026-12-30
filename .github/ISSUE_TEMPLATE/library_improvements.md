@@ -1,8 +1,8 @@
-# Library Improvements from dnb_gae Migration
+# Library Improvements from entity-resolution-gae Migration
 
 ## Summary
 
-During the migration of the `dnb_gae` project to use `graph-analytics-ai`, three improvements were identified and implemented to fix bugs and improve usability. These are general-purpose enhancements that should be incorporated into the main library.
+During the migration of the `entity-resolution-gae` project to use `graph-analytics-ai`, three improvements were identified and implemented to fix bugs and improve usability. These are general-purpose enhancements that should be incorporated into the main library.
 
 ## Improvements Needed
 
@@ -176,9 +176,9 @@ assert parse_ssl_verify("false") == False
 
 ## Source
 
-These improvements were identified and implemented during the migration of the `dnb_gae` project. They address real-world issues encountered during actual usage.
+These improvements were identified and implemented during the migration of the `entity-resolution-gae` project. They address real-world issues encountered during actual usage.
 
-**Reference:** `/Users/arthurkeen/code/dnb_gae/LIBRARY_IMPROVEMENTS_FOR_LIB.md`
+**Reference:** `LIBRARY_IMPROVEMENTS_FOR_LIB.md`
 
 ---
 

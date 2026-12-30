@@ -1,14 +1,14 @@
 # Gap Analysis and Implementation Plan
 
 **Date:** 2025-01-27 
-**Project:** psi-graph-analytics migration to graph-analytics-ai 
+**Project:** investigator-network migration to graph-analytics-ai 
 **Status:** Planning - Ready for Implementation
 
 ---
 
 ## Executive Summary
 
-This document outlines the gaps identified between the psi-graph-analytics project and the graph-analytics-ai library, and provides a detailed plan to address them. The gaps are prioritized by criticality and impact on migration.
+This document outlines the gaps identified between the investigator-network project and the graph-analytics-ai library, and provides a detailed plan to address them. The gaps are prioritized by criticality and impact on migration.
 
 **Key Principle:** Make the library meet our needs, not work around gaps.
 
@@ -62,7 +62,7 @@ gae.load_graph(
 ```
 
 **Impact:** HIGH - Many scripts use named graphs 
-**Files Affected:** Multiple example scripts in psi-graph-analytics
+**Files Affected:** Multiple example scripts in investigator-network
 
 **Required Enhancement:**
 - Add `graph_name` parameter to `load_graph()` in both `GAEManager` and `GenAIGAEConnection`
@@ -444,30 +444,30 @@ if gae.test_connection():
 
 ## Migration Impact on Other Projects
 
-### dnb_er / dnb_gae
+### entity-resolution / entity-resolution-gae
 
 **Question:** Do these projects need updates?
 
 **Analysis:**
-- dnb_er uses AMP deployment (GAEManager)
-- dnb_gae (if exists) likely also uses AMP
+- entity-resolution uses AMP deployment (GAEManager)
+- entity-resolution-gae (if exists) likely also uses AMP
 - Changes to `GenAIGAEConnection` won't affect AMP projects
 - Changes to base class may affect both
 
 **Required Updates:**
 1. **If `load_graph()` base class signature changes:**
- - dnb_er may need updates if it uses `load_graph()` directly
- - Check if dnb_er uses `GAEOrchestrator` (which calls `load_graph()`)
+ - entity-resolution may need updates if it uses `load_graph()` directly
+ - Check if entity-resolution uses `GAEOrchestrator` (which calls `load_graph()`)
  - If using orchestrator, may need to update `AnalysisConfig` to support `graph_name`
 
 2. **If `store_results()` signature changes:**
- - dnb_er may need updates if it calls `store_results()` directly
- - Check if dnb_er uses `GAEOrchestrator` (which handles this)
+ - entity-resolution may need updates if it calls `store_results()` directly
+ - Check if entity-resolution uses `GAEOrchestrator` (which handles this)
 
 **Recommendation:**
-- Review dnb_er codebase to see if it uses these methods directly
+- Review entity-resolution codebase to see if it uses these methods directly
 - If using `GAEOrchestrator`, may need to enhance `AnalysisConfig` to support named graphs
-- Test dnb_er after library enhancements to ensure no regressions
+- Test entity-resolution after library enhancements to ensure no regressions
 
 ---
 
@@ -499,7 +499,7 @@ if gae.test_connection():
 ### Phase 4: Migration
 - [ ] Test library with one psi script
 - [ ] Migrate all psi scripts
-- [ ] Test dnb_er for regressions
+- [ ] Test entity-resolution for regressions
 - [ ] Update documentation
 - [ ] Remove old psi implementation files
 
@@ -509,8 +509,8 @@ if gae.test_connection():
 
 1. All critical gaps addressed
 2. All high priority gaps addressed
-3. Library works with psi-graph-analytics scripts
-4. No regressions in dnb_er / dnb_gae
+3. Library works with investigator-network scripts
+4. No regressions in entity-resolution / entity-resolution-gae
 5. All tests pass
 6. Documentation updated
 
@@ -522,7 +522,7 @@ if gae.test_connection():
 2. **Start Phase 1** (Critical gaps)
 3. **Test with real deployment** after each phase
 4. **Begin migration** once all gaps addressed
-5. **Verify other projects** (dnb_er) still work
+5. **Verify other projects** (entity-resolution) still work
 
 ---
 

@@ -34,7 +34,7 @@ You can now specify collection roles when setting up your workflow:
 from graph_analytics_ai.ai.templates import TemplateGenerator
 
 generator = TemplateGenerator(
- graph_name="premion_media_graph",
+ graph_name="adtech_media_graph",
  satellite_collections=["audience_metadata", "device_specs", "geo_lookups"],
  core_collections=["audiences", "campaigns", "devices", "publishers"]
 )
@@ -98,7 +98,7 @@ for template in templates:
  - Updated key features
  - Added advanced configuration example
 
-## How to Use in Your Premion Project
+## How to Use in Your Ad-Tech Project
 
 ### Option 1: Explicit Configuration (Recommended)
 
@@ -108,7 +108,7 @@ from graph_analytics_ai.ai.templates import TemplateGenerator
 
 # Define your collection roles
 generator = TemplateGenerator(
- graph_name="premion_media_graph",
+ graph_name="adtech_media_graph",
  satellite_collections=[
  "audience_metadata",
  "device_specs",
@@ -143,7 +143,7 @@ for template in templates:
 
 ```python
 # System will auto-detect based on names and sizes
-generator = TemplateGenerator(graph_name="premion_media_graph")
+generator = TemplateGenerator(graph_name="adtech_media_graph")
 templates = generator.generate_templates(use_cases, schema)
 ```
 
@@ -257,15 +257,15 @@ cd ~/code/agentic-graph-analytics
 git pull origin feature/ai-foundation-phase1
 ```
 
-### 2. Update Your Premion Project
+### 2. Update Your Ad-Tech Project
 
-In `~/code/premion-graph-analytics`, update your workflow setup:
+In `~/code/adtech-graph-analytics`, update your workflow setup:
 
 ```python
 from graph_analytics_ai.ai.templates import TemplateGenerator
 
 generator = TemplateGenerator(
- graph_name="premion_media_graph",
+ graph_name="adtech_media_graph",
  satellite_collections=[
  "audience_metadata", # Adjust to your actual names
  "device_specs",
@@ -343,7 +343,7 @@ Run the analyses and compare WCC results with/without satellite exclusion.
  All changes committed and pushed 
  Tests passing (18/18) 
  Documentation complete 
- Ready for testing in Premion project 
+ Ready for testing in ad-tech project 
 
-The library is ready for you to continue testing your Premion project with proper collection selection!
+The library is ready for you to continue testing your ad-tech project with proper collection selection!
 

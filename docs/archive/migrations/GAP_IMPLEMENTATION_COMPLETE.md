@@ -7,7 +7,7 @@
 
 ## Summary
 
-All gaps identified in the psi-graph-analytics migration analysis have been successfully implemented in the graph-analytics-ai library.
+All gaps identified in the investigator-network migration analysis have been successfully implemented in the graph-analytics-ai library.
 
 ---
 
@@ -170,23 +170,23 @@ else:
 
 1. **Write unit tests** for all new methods
 2. **Test with real deployment** (self-managed GenAI Platform)
-3. **Test dnb_gae** to ensure no regressions
-4. **Test dnb_er** to ensure no regressions (if applicable)
-5. **Begin psi-graph-analytics migration** with enhanced library
+3. **Test entity-resolution-gae** to ensure no regressions
+4. **Test entity-resolution** to ensure no regressions (if applicable)
+5. **Begin investigator-network migration** with enhanced library
 
 ---
 
 ## Migration Impact
 
-### dnb_gae
+### entity-resolution-gae
 -  **No changes required** - Uses `GAEOrchestrator` which handles API
 -  **Verification needed** - Test after enhancements to ensure no regressions
 
-### dnb_er
+### entity-resolution
 -  **Verification needed** - Check if uses direct calls or orchestrator
 -  **Test after enhancements** to ensure compatibility
 
-### psi-graph-analytics
+### investigator-network
 -  **Ready for migration** - All required features now available
 -  **Can proceed** with migration using enhanced library
 
