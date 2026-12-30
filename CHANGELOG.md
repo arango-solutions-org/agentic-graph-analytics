@@ -92,6 +92,13 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
 - "Retry" on a finished agentic run did nothing. "Run again" now starts it, and clears the
   earlier steps, times and errors
 - Exporting a report with charts to HTML failed
+- A run's execution step read as completed when some of its analyses had failed. It now
+  names them and says why, and fails when none succeeded
+- Reports from the deployed service had no charts, because its bundle lacked `plotly`
+- The deployed service never executed a run: it showed as running forever, because the
+  bundle did not turn on the run supervisor. It now does, and it uses the self-managed
+  engine API. Packaging also installs `aiohttp`, which parallel runs need with OpenRouter,
+  and the deploy check refuses a bundle without the two settings
 - The Arango logo was missing from the deployed workspace, whose sidebar menus were also
   see-through and cut off. Packaging now refuses a bundle with an image that would not load
 - Verifying a connection reported the self-managed Graph Analytics Engine as reachable even
