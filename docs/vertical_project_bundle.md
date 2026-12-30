@@ -6,8 +6,8 @@ Import format for PRD **FR-49** (AdTech-style YAML/docs projects) and **FR-50**
 ## Why one format for two requirements
 
 The PRD names two source shapes, but no concrete schema for either exists in
-this repository or in the historical sibling repos it refers to (`dnb_er`,
-`matpriskollen`, `psi-graph-analytics`). Rather than guess at a third party's
+this repository or in the historical sibling repos it refers to (`entity-resolution`,
+`consumer-analytics`, `investigator-network`). Rather than guess at a third party's
 file layout, this defines a single documented bundle. The two requirements
 differ in **domain vocabulary**, not structure — both describe "here are the
 analytical questions, and here are the algorithm configurations that answer

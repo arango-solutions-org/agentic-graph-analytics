@@ -1,8 +1,8 @@
-# Action Items: Library Improvements from dnb_gae
+# Action Items: Library Improvements from entity-resolution-gae
 
 ## Current Status
 
-All three improvements from `dnb_gae` migration have been **implemented in code**, but we need to:
+All three improvements from `entity-resolution-gae` migration have been **implemented in code**, but we need to:
 
 1.  **Verify** the implementations work correctly
 2.  **Add tests** to ensure they work as expected
@@ -217,7 +217,7 @@ print('String false:', parse_ssl_verify('false'))
 ### What's Done 
 - All three improvements implemented in code
 - Type hints updated
-- Code follows the pattern from `dnb_gae`
+- Code follows the pattern from `entity-resolution-gae`
 
 ### What Needs to Be Done 
 1. **Add unit tests** for all three improvements

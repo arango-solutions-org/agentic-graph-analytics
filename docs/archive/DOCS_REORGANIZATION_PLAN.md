@@ -176,9 +176,9 @@ These are essential and belong at root:
 - PROGRESS.md
 
 #### `docs/archive/migrations/`
-- PSI_MIGRATION_COMPLETE.md
-- PSI_MIGRATION_FINAL_SUMMARY.md
-- PSI_MIGRATION_PLAN.md
+- SELF_MANAGED_MIGRATION_COMPLETE.md
+- SELF_MANAGED_MIGRATION_FINAL_SUMMARY.md
+- SELF_MANAGED_MIGRATION_PLAN.md
 - GAP_ANALYSIS_AND_PLAN.md
 - GAP_IMPLEMENTATION_COMPLETE.md
 - GAP_RESOLUTION_SUMMARY.md
@@ -200,8 +200,6 @@ These are essential and belong at root:
 - README_PUSH.md
 
 #### `docs/archive/deprecated/`
-- DNB_GAE_UPDATE.md
-- MESSAGE_FOR_DNB_GAE.md
 - ENHANCED_ERROR_MESSAGES_SUMMARY.md
 - TEST_DATA.md
 - TEST_DATA_READY.md
@@ -282,7 +280,7 @@ These are essential and belong at root:
 | AI_WORKFLOW_SUMMARY.md | Archive | docs/archive/planning/ | Historical |
 | CODE_QUALITY_*.md (7 files) | Combine | docs/development/CODE_QUALITY.md | Single file |
 | PHASE_*_COMPLETE.md (5 files) | Archive | docs/archive/phase-completions/ | Keep for history |
-| PSI_MIGRATION_*.md (3 files) | Archive | docs/archive/migrations/ | Historical |
+| SELF_MANAGED_MIGRATION_*.md (3 files) | Archive | docs/archive/migrations/ | Historical |
 | GAP_*.md (3 files) | Archive | docs/archive/migrations/ | Historical |
 | GITHUB_*.md (3 files) | Archive | docs/archive/github-setup/ | Historical |
 | GETTING_STARTED.md | Move | docs/getting-started/QUICK_START.md | Rename |
@@ -370,7 +368,7 @@ mv ROADMAP.md docs/development/
 
 # Phase 3: Archive historical
 mv PHASE_*.md docs/archive/phase-completions/
-mv PSI_MIGRATION_*.md docs/archive/migrations/
+mv SELF_MANAGED_MIGRATION_*.md docs/archive/migrations/
 mv GAP_*.md docs/archive/migrations/
 mv GITHUB_*.md docs/archive/github-setup/
 

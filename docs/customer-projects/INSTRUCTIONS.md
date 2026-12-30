@@ -62,7 +62,7 @@ print(f" Generated report with {len(charts)} interactive charts!")
 
 ### Example: Household Analysis Charts
 
-For Premion household identity resolution (WCC):
+For household identity resolution (WCC):
 
 ```python
 # Your existing workflow automatically generates charts
@@ -141,7 +141,7 @@ from graph_analytics_ai.ai.templates import TemplateGenerator
 
 # Initialize with your collection roles
 generator = TemplateGenerator(
- graph_name="premion_media_graph",
+ graph_name="adtech_media_graph",
  satellite_collections=[
  # Reference data, lookups, metadata
  "audience_metadata",
@@ -503,7 +503,7 @@ use_cases = use_case_generator.generate(requirements)
 
 # 3. Create template generator with collection roles
 generator = TemplateGenerator(
- graph_name="premion_media_graph",
+ graph_name="adtech_media_graph",
  satellite_collections=[
  "audience_metadata",
  "device_specs",

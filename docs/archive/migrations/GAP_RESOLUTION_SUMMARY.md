@@ -7,7 +7,7 @@
 
 ## Quick Summary
 
-Based on the gap analysis from psi-graph-analytics migration, here are the gaps and the plan to address them:
+Based on the gap analysis from investigator-network migration, here are the gaps and the plan to address them:
 
 ### Critical Gaps (Must Fix)
 1.  **Named Graph Support** - Add `graph_name` parameter to `load_graph()`
@@ -28,7 +28,7 @@ Based on the gap analysis from psi-graph-analytics migration, here are the gaps 
 
 ## Impact on Other Projects
 
-### dnb_gae (Already Migrated)
+### entity-resolution-gae (Already Migrated)
 
 **Status:**  **No Updates Required**
 
@@ -39,21 +39,21 @@ Based on the gap analysis from psi-graph-analytics migration, here are the gaps 
 - All changes are backward compatible
 
 **Verification Needed:**
-- Test dnb_gae after library enhancements to ensure no regressions
+- Test entity-resolution-gae after library enhancements to ensure no regressions
 - Should work fine since orchestrator handles the API
 
-### dnb_er
+### entity-resolution
 
 **Status:**  **Needs Verification**
 
 **Action Required:**
-- Check if dnb_er uses `load_graph()` or `store_results()` directly
+- Check if entity-resolution uses `load_graph()` or `store_results()` directly
 - If using `GAEOrchestrator`, no changes needed
 - If using direct calls, may need minor updates
 
 **Recommendation:**
-- Review dnb_er codebase before implementing changes
-- Test dnb_er after enhancements to ensure compatibility
+- Review entity-resolution codebase before implementing changes
+- Test entity-resolution after enhancements to ensure compatibility
 
 ---
 
@@ -73,9 +73,9 @@ Based on the gap analysis from psi-graph-analytics migration, here are the gaps 
 
 ### Phase 4: Testing & Migration - 2-3 days
 7. Test all enhancements with real deployment
-8. Test dnb_gae for regressions
-9. Test dnb_er for regressions
-10. Migrate psi-graph-analytics scripts
+8. Test entity-resolution-gae for regressions
+9. Test entity-resolution for regressions
+10. Migrate investigator-network scripts
 
 ---
 
@@ -90,9 +90,9 @@ See `GAP_ANALYSIS_AND_PLAN.md` for complete implementation details.
 1.  **Review gap analysis** (this document + `GAP_ANALYSIS_AND_PLAN.md`)
 2.  **Start Phase 1** - Implement critical gaps
 3.  **Test with real deployment** after each phase
-4.  **Verify dnb_gae** still works
-5.  **Verify dnb_er** still works (if applicable)
-6.  **Begin psi-graph-analytics migration**
+4.  **Verify entity-resolution-gae** still works
+5.  **Verify entity-resolution** still works (if applicable)
+6.  **Begin investigator-network migration**
 
 ---
 

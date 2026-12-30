@@ -1,7 +1,7 @@
 # Migration Plan: PSI General-Purpose Functionality
 
 **Date:** January 2025  
-**From:** `psi-graph-analytics/scripts/genai_gae_connection.py`  
+**From:** `investigator-network/scripts/genai_gae_connection.py`  
 **To:** `graph-analytics-ai` library  
 **Status:** Implementation In Progress
 
@@ -9,7 +9,7 @@
 
 ## Executive Summary
 
-This plan outlines the migration of general-purpose GAE functionality from the `psi-graph-analytics` project to the `graph-analytics-ai` library. The migration includes result collection management, query helpers, export utilities, and batch operations.
+This plan outlines the migration of general-purpose GAE functionality from the `investigator-network` project to the `graph-analytics-ai` library. The migration includes result collection management, query helpers, export utilities, and batch operations.
 
 **Total Methods to Migrate:** 12 methods across 4 categories
 
@@ -131,7 +131,7 @@ This plan outlines the migration of general-purpose GAE functionality from the `
 - [ ] Documentation complete
 - [ ] Backward compatibility maintained
 - [ ] No breaking changes for existing code
-- [ ] Ready for psi-graph-analytics migration
+- [ ] Ready for investigator-network migration
 
 ---
 

@@ -114,9 +114,7 @@ root/
 - TESTING_SUMMARY.md
 - PRE_COMMIT_CHECKLIST.md
 
-**Deprecated (5 files):**
-- DNB_GAE_UPDATE.md
-- MESSAGE_FOR_DNB_GAE.md
+**Deprecated (3 files):**
 - ENHANCED_ERROR_MESSAGES_SUMMARY.md
 - TEST_DATA.md
 - TEST_DATA_READY.md

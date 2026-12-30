@@ -6,9 +6,9 @@ This project extracts common Graph Analytics Engine (GAE) orchestration function
 
 ## Source Projects
 
-1. **dnb_er** (`~/code/dnb_er`) - AMP deployment
-2. **matpriskollen** (`~/code/matpriskollen`) - AMP deployment 
-3. **psi-graph-analytics** (`~/code/psi-graph-analytics`) - Self-managed deployment
+1. **entity-resolution** (`~/code/entity-resolution`) - AMP deployment
+2. **consumer-analytics** (`~/code/consumer-analytics`) - AMP deployment 
+3. **investigator-network** (`~/code/investigator-network`) - Self-managed deployment
 
 ## What Was Created
 
@@ -129,9 +129,9 @@ result = orchestrator.run_analysis(config)
 
 Each source project has detailed migration instructions in `MIGRATION_GUIDE.md`:
 
-1. **dnb_er** - Minimal GAE usage, straightforward migration
-2. **matpriskollen** - Extensive GAE usage, requires careful migration
-3. **psi-graph-analytics** - Self-managed deployment, different auth flow
+1. **entity-resolution** - Minimal GAE usage, straightforward migration
+2. **consumer-analytics** - Extensive GAE usage, requires careful migration
+3. **investigator-network** - Self-managed deployment, different auth flow
 
 ## Next Steps
 

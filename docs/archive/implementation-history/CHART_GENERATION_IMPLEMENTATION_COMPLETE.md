@@ -127,7 +127,7 @@ Comprehensive documentation including:
 - Integration examples
 - Troubleshooting guide
 - API reference
-- Premion use case example
+- Ad-tech use case example
 
 ---
 
@@ -271,7 +271,7 @@ result = runner.run("use_cases.md", output_dir="./output")
 # HTML reports with charts saved to: ./output/reports/*.html
 ```
 
-### Premion Household Analysis
+### Ad-Tech Household Analysis
 
 ```python
 # Generate household identity resolution report
@@ -289,7 +289,7 @@ report = generator.generate_report(wcc_execution_result, context={
 
 ## What Charts Show
 
-### For Premion WCC Analysis
+### For Ad-Tech WCC Analysis
 
 **Chart 1: Top 10 Largest Components**
 - Bar chart showing household cluster sizes
@@ -432,12 +432,12 @@ python examples/chart_report_example.py
 - No errors, graceful fallback
 - Install anytime: `pip install plotly`
 
-### For Premion Project
+### For the Ad-Tech Project
 
-Charts are now available in the Premion household analysis workflow:
+Charts are now available in the ad-tech household analysis workflow:
 
 ```bash
-cd ~/code/premion-graph-analytics
+cd ~/code/adtech-graph-analytics
 python scripts/run_household_analysis.py
 
 # Reports now include interactive charts:
@@ -492,7 +492,7 @@ The interactive chart generation feature is:
 
 **Key Achievement**: The Graph Analytics AI Platform now generates **beautiful, interactive HTML reports** that rival commercial analytics platforms, making complex graph analysis results accessible to non-technical stakeholders.
 
-**Customer Impact**: Premion can now generate professional household analysis reports with interactive visualizations suitable for executive presentations and client deliverables.
+**Customer Impact**: The ad-tech project can now generate professional household analysis reports with interactive visualizations suitable for executive presentations and client deliverables.
 
 ---
 

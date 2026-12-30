@@ -39,9 +39,9 @@
 - `tests/test_export.py`
 - `docs/RESULT_MANAGEMENT_API.md`
 - `docs/RESULT_MANAGEMENT_EXAMPLES.md`
-- `PSI_MIGRATION_PLAN.md`
-- `PSI_MIGRATION_COMPLETE.md`
-- `PSI_MIGRATION_FINAL_SUMMARY.md`
+- `SELF_MANAGED_MIGRATION_PLAN.md`
+- `SELF_MANAGED_MIGRATION_COMPLETE.md`
+- `SELF_MANAGED_MIGRATION_FINAL_SUMMARY.md`
 
 **Modified Files:**
 - `graph_analytics_ai/__init__.py` (exports + version)
@@ -61,7 +61,7 @@
 ```
 feat: Add result management, query helpers, and export utilities (v1.1.0)
 
-Migrate 12 general-purpose methods from psi-graph-analytics project:
+Migrate 12 general-purpose methods from investigator-network project:
 
 Result Collection Management (7 methods):
 - ensure_result_collection_indexes() - Create indexes on 'id' field

@@ -7,9 +7,9 @@ This guide provides step-by-step instructions for migrating each of the three so
 ## Table of Contents
 
 1. [General Migration Steps](#general-migration-steps)
-2. [dnb_er Migration](#dnb_er-migration)
-3. [matpriskollen Migration](#matpriskollen-migration)
-4. [psi-graph-analytics Migration](#psi-graph-analytics-migration)
+2. [entity-resolution Migration](#entity-resolution-migration)
+3. [consumer-analytics Migration](#consumer-analytics-migration)
+4. [investigator-network Migration](#investigator-network-migration)
 5. [Troubleshooting](#troubleshooting)
 
 ---
@@ -73,20 +73,20 @@ Replace project-specific code with library equivalents. See project-specific sec
 
 ---
 
-## dnb_er Migration
+## entity-resolution Migration
 
 ### Current State
 
 - **Deployment:** AMP (Arango Managed Platform)
 - **GAE Usage:** Currently minimal (mentioned in docs as future work)
-- **Location:** `~/code/dnb_er`
+- **Location:** `~/code/entity-resolution`
 
 ### Migration Steps
 
 #### 1. Install Library
 
 ```bash
-cd ~/code/dnb_er
+cd ~/code/entity-resolution
 pip install -e /path/to/graph-analytics-ai
 ```
 
@@ -116,7 +116,7 @@ def run_wcc_entity_resolution():
     config = AnalysisConfig(
         name="entity_resolution_wcc",
         description="Weakly Connected Components for entity resolution",
-        vertex_collections=["duns", "regs", "dbanames"],
+        vertex_collections=["companies", "registrations", "trade_names"],
         edge_collections=["similarity_edges", "cluster_edges"],
         algorithm="wcc",
         engine_size="e16",
@@ -161,19 +161,19 @@ python scripts/run_gae_er.py
 
 ### Notes
 
-- dnb_er currently has minimal GAE usage, so migration is straightforward
+- entity-resolution currently has minimal GAE usage, so migration is straightforward
 - Focus on adding new GAE-based entity resolution workflows
 - Keep existing Python-based ER code as fallback
 
 ---
 
-## matpriskollen Migration
+## consumer-analytics Migration
 
 ### Current State
 
 - **Deployment:** AMP (Arango Managed Platform)
 - **GAE Usage:** Extensive - full orchestration system
-- **Location:** `~/code/matpriskollen`
+- **Location:** `~/code/consumer-analytics`
 - **Key Files:**
   - `scripts/gae_connection.py`
   - `scripts/gae_orchestrator.py`
@@ -185,7 +185,7 @@ python scripts/run_gae_er.py
 #### 1. Install Library
 
 ```bash
-cd ~/code/matpriskollen
+cd ~/code/consumer-analytics
 pip install -e /path/to/graph-analytics-ai
 ```
 
@@ -290,20 +290,20 @@ python scripts/run_analysis.py user_product_journey
 
 ### Notes
 
-- matpriskollen has the most extensive GAE usage
+- consumer-analytics has the most extensive GAE usage
 - Test all analysis templates after migration
 - Verify cost tracking still works correctly
 - Keep `analysis_templates.py` as it contains project-specific templates
 
 ---
 
-## psi-graph-analytics Migration
+## investigator-network Migration
 
 ### Current State
 
 - **Deployment:** Self-managed (GenAI Platform)
 - **GAE Usage:** Moderate - connection and basic orchestration
-- **Location:** `~/code/psi-graph-analytics`
+- **Location:** `~/code/investigator-network`
 - **Key Files:**
   - `scripts/genai_gae_connection.py`
   - `scripts/db_connection.py`
@@ -313,7 +313,7 @@ python scripts/run_analysis.py user_product_journey
 #### 1. Install Library
 
 ```bash
-cd ~/code/psi-graph-analytics
+cd ~/code/investigator-network
 pip install -e /path/to/graph-analytics-ai
 ```
 
@@ -441,7 +441,7 @@ python examples/run_full_network_pagerank.py
 
 ### Notes
 
-- psi-graph-analytics uses self-managed deployment
+- investigator-network uses self-managed deployment
 - No cost tracking (on-premises)
 - Engine size parameter is ignored (managed by platform)
 - JWT token authentication is handled automatically
@@ -500,7 +500,7 @@ ARANGO_GRAPH_TOKEN=$(oasisctl login --key-id ... --key-secret ...)
 - Check for password formatting issues (extra spaces)
 
 **Enhanced Error Messages:**
-The library now includes enhanced error messages based on customer experience (Dima's issues):
+The library now includes enhanced error messages based on customer experience (credential issues):
 
 1. **Missing Port Detection:**
    - Automatically detects if endpoint is missing `:8529`

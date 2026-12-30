@@ -46,7 +46,7 @@ All changes have been committed and pushed to the remote repository.
 - Added Execution Reporting Guide (600+ lines)
 - Added Environment Setup Guide
 - Added Customer Project Quick Start
-- Archived Premion-specific documentation
+- Archived customer-specific documentation
 - **29 files changed, 5826 insertions(+)**
 - **Result:** Complete documentation for all new features
 
@@ -101,7 +101,7 @@ All changes have been committed and pushed to the remote repository.
 
 ## What's Available Now
 
-### New Features for Your Premion Project
+### New Features for Your Ad-Tech Project
 
 1. **Betweenness Centrality Algorithm**
  ```python
@@ -148,12 +148,12 @@ All changes have been committed and pushed to the remote repository.
 
 ---
 
-## Next Steps for Premion Project
+## Next Steps for the Ad-Tech Project
 
-### 1. Update Your Premion Project
+### 1. Update Your Ad-Tech Project
 
 ```bash
-cd ~/code/premion-graph-analytics
+cd ~/code/adtech-graph-analytics
 
 # Pull latest changes
 pip install -e ~/code/agentic-graph-analytics
@@ -164,12 +164,12 @@ python -c "from graph_analytics_ai.ai.execution.metrics import ExecutionSummary;
 
 ### 2. Use New Features (Optional)
 
-The new features are **opt-in** and **backward compatible**. Your existing Premion code will work unchanged.
+The new features are **opt-in** and **backward compatible**. Your existing ad-tech code will work unchanged.
 
 To use new features:
 
 ```python
-# In your Premion project
+# In your ad-tech project
 from graph_analytics_ai import GAEOrchestrator
 from graph_analytics_ai.ai.execution.metrics import ExecutionSummary, TimingBreakdown
 from graph_analytics_ai.ai.reporting import ExecutionReportFormatter
@@ -187,18 +187,18 @@ print(f"Cost: ${result.estimated_cost_usd:.4f}")
 summary = ExecutionSummary(...) # Create from result
 formatter = ExecutionReportFormatter()
 report = formatter.format_report(summary)
-Path("premion_execution_report.md").write_text(report)
+Path("adtech_execution_report.md").write_text(report)
 ```
 
 ### 3. Try Betweenness Centrality (Optional)
 
-If useful for your Premion analysis:
+If useful for your ad-tech analysis:
 
 ```python
 # Add betweenness centrality to your analysis
 config = AnalysisConfig(
- name="Premion Betweenness Analysis",
- database="premion",
+ name="Ad-Tech Betweenness Analysis",
+ database="adtech",
  vertex_collections=["your_vertices"],
  edge_collections=["your_edges"],
  algorithm="betweenness",
@@ -240,7 +240,7 @@ All documentation is in the repository:
 
 - No breaking changes to existing APIs
 - All new features are opt-in
-- Your existing Premion code will work unchanged
+- Your existing ad-tech code will work unchanged
 - All 357 existing tests still passing
 
 ---
@@ -272,13 +272,13 @@ If you encounter any issues:
  All changes pushed to remote 
  No uncommitted changes remaining 
  Repository clean and ready 
- Premion project can now pull updates 
+ The ad-tech project can now pull updates 
 
-**Your Premion project is ready to use the updated library!** 
+**Your ad-tech project is ready to use the updated library!** 
 
-Simply reinstall the library in your Premion project:
+Simply reinstall the library in your ad-tech project:
 ```bash
-cd ~/code/premion-graph-analytics
+cd ~/code/adtech-graph-analytics
 pip install -e ~/code/agentic-graph-analytics
 ```
 

@@ -1,8 +1,8 @@
-# Library Improvements from dnb_gae Migration
+# Library Improvements from entity-resolution-gae Migration
 
 ## Summary
 
-During the migration of the `dnb_gae` project to use `graph-analytics-ai`, three improvements were identified and implemented to fix bugs and improve usability. These are general-purpose enhancements that should be incorporated into the main library.
+During the migration of the `entity-resolution-gae` project to use `graph-analytics-ai`, three improvements were identified and implemented to fix bugs and improve usability. These are general-purpose enhancements that should be incorporated into the main library.
 
 **Status:**  **All improvements have been implemented in the library**
 
@@ -191,9 +191,9 @@ assert parse_ssl_verify("0") == False
 
 ## Source
 
-These improvements were identified and implemented during the migration of the `dnb_gae` project. They address real-world issues encountered during actual usage.
+These improvements were identified and implemented during the migration of the `entity-resolution-gae` project. They address real-world issues encountered during actual usage.
 
-**Reference:** `~/code/dnb_gae/LIBRARY_IMPROVEMENTS_FOR_LIB.md`
+**Reference:** `LIBRARY_IMPROVEMENTS_FOR_LIB.md`
 
 ---
 
@@ -218,4 +218,4 @@ The following changes were made:
 - `bug` - Config masking issue (fixed)
 - `enhancement` - `.env` loading and SSL parser improvements (implemented)
 - `config` - All related to configuration management
-- `documentation` - Documenting improvements from dnb_gae migration
+- `documentation` - Documenting improvements from entity-resolution-gae migration
