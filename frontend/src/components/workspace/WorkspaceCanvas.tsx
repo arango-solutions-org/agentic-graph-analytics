@@ -355,7 +355,9 @@ export function WorkspaceCanvas({
       <header className="workspace-header">
         <div>
           <h2>{selectedAsset.label}</h2>
-          <div className="lens-indicator">{lensName}</div>
+          {lensName !== selectedAsset.label ? (
+            <div className="lens-indicator">{lensName}</div>
+          ) : null}
         </div>
         <div className="workspace-header-actions">
           <ObjectActionBar

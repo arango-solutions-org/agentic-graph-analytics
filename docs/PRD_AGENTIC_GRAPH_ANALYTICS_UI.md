@@ -762,7 +762,7 @@ version without losing prior context, audit trail, or domain.
   `ProductService.create_use_case` / `update_use_case`
   (`graph_analytics_ai/product/use_cases.py:111`) back the authoring form — the "New Use Case"
   panel in `UseCaseTemplateCanvas`
-  (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:152`), reached from the "Use
+  (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:150`), reached from the "Use
   Cases & Templates" row in the Assets panel. Editing is allowed while DRAFT or REJECTED — a
   rejected use case can be revised and resubmitted — but an APPROVED one is frozen: it is the
   input to template generation, so mutating it would change what downstream templates claim to
@@ -770,7 +770,7 @@ version without losing prior context, audit trail, or domain.
 - **FR-20:** Users can approve, reject, prioritize, and archive use cases.
   *(Implemented: `set_use_case_status` (`graph_analytics_ai/product/use_cases.py:192`) and
   `set_use_case_priority` (`:247`), surfaced as the per-row "Priority for" control in
-  `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:258`. Priority is deliberately
+  `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:256`. Priority is deliberately
   a separate action from status so a reviewer can re-rank an already-approved backlog without
   reopening it for edits. ARCHIVED is terminal — re-approving would resurrect a use case that
   templates may already have been retired against, so the UI drops the action and the service
@@ -786,7 +786,7 @@ version without losing prior context, audit trail, or domain.
   AI layer's nested `AlgorithmParameters`) so a single field can be patched without
   round-tripping a nested structure. `ProductService.update_analysis_template`
   (`graph_analytics_ai/product/service.py:1391`) backs the per-row parameter editor ("Save
-  Params") in `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:533`, which
+  Params") in `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:531`, which
   validates JSON client-side before submitting. Editing a DRAFT mutates it in place; editing
   an APPROVED template versions it instead — see FR-25.)*
 - **FR-24:** The system validates graph, algorithm, parameter, and result storage compatibility.
@@ -798,7 +798,7 @@ version without losing prior context, audit trail, or domain.
   across the chain, so "this template" is identifiable independent of version. Superseded rows
   are hidden from the default listing but reachable via `.../versions`, rendered as a version
   trail from `versionsFor` at
-  `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:593`. Verified in a browser:
+  `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:591`. Verified in a browser:
   editing an approved template produced v2 as a draft and left v1 superseded with its original
   `damping_factor` intact.)*
 - **FR-26:** The system can import supported template dictionaries from existing projects without executing arbitrary code.
@@ -811,7 +811,7 @@ version without losing prior context, audit trail, or domain.
   Unknown keys are ignored rather than rejected so a dictionary exported from a richer project
   still imports. Every imported row lands as DRAFT — importing is not approving. The UI
   exposes it as "Import Dictionary" in
-  `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:407`. Note this covers the
+  `frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:405`. Note this covers the
   generic JSON template-dictionary format; the vertical-specific importers in FR-49/FR-50
   remain deferred for lack of a concrete source format.)*
 
@@ -919,7 +919,7 @@ FR-31b/FR-31c and FR-34.
   use-case generation, rather than a chain implying a dependency that does not
   exist. Sequential AGENTIC mode is unchanged, pinned by a test.)*
 - **FR-35:** Each node displays status: pending, running, completed, failed, skipped, or paused.
-- **FR-36:** Selecting a node opens step details, including agent name, inputs, outputs, warnings, errors, timing, retry count, checkpoint ID, and cost metadata when available. *(Implemented: fixed a raw/camelCase field-name mismatch where the frontend read nonexistent `artifact_count`/`warning_count`/`error_count` fields instead of the backend's real `artifact_refs`/`warnings`/`errors` arrays — those counts were silently `undefined` in production. `mapWorkflowNode` in `frontend/src/lib/product-api/client.ts:1732` now derives counts from the real arrays and passes through agent name, timing, retry count, checkpoint ID, inputs, outputs, and cost; rendered in `FloatingDetailPanel` via `frontend/src/components/workspace/WorkspaceCanvas.tsx:567`. Verified in a browser against demo data.)*
+- **FR-36:** Selecting a node opens step details, including agent name, inputs, outputs, warnings, errors, timing, retry count, checkpoint ID, and cost metadata when available. *(Implemented: fixed a raw/camelCase field-name mismatch where the frontend read nonexistent `artifact_count`/`warning_count`/`error_count` fields instead of the backend's real `artifact_refs`/`warnings`/`errors` arrays — those counts were silently `undefined` in production. `mapWorkflowNode` in `frontend/src/lib/product-api/client.ts:1732` now derives counts from the real arrays and passes through agent name, timing, retry count, checkpoint ID, inputs, outputs, and cost; rendered in `FloatingDetailPanel` via `frontend/src/components/workspace/WorkspaceCanvas.tsx:569`. Verified in a browser against demo data.)*
 - **FR-37:** Step details link to produced artifacts, including requirement versions, use cases, templates, executions, result collections, and reports. *(Implemented. Two halves were missing. (1) Nothing in the product code ever wrote `WorkflowStep.artifact_refs` — only tests did — so every step of every real run reported "Artifacts: 0"; the field was test-only, which the drift policy calls deceptive. `ProductService._derive_step_artifact_refs` (`graph_analytics_ai/product/service.py`) now derives refs from the run's own record, keyed by canonical step id, since FR-31a fixes which step produces which artifact kind. Deriving at read time rather than backfilling means runs completed before this existed also link correctly, and explicitly stored refs always win so a future executor recording real per-step provenance is not second-guessed. Reports and executions are matched via their own `run_id` back-reference, because the run's `report_ids` is not reliably populated — the seeded AdTech run has ten reports and an empty `report_ids` — and reports carry their title as the ref label so the panel shows names, not UUIDs. (2) `resolveArtifactAsset` (`frontend/src/lib/product-api/client.ts`) maps a ref `type` to a workspace asset: per-record types (`report`, `graph_profile`, `connection_profile`, `source_document`, `run`) match by id, while the synthetic singletons (Requirements, Use Cases & Templates, Analysis Catalog) match by kind — their asset ids are workspace-scoped strings that never equal a record id. `WorkspaceCanvas` takes a `canOpenArtifact` predicate separately from the `onOpenArtifact` action so render stays side-effect free, and an unroutable ref stays plain text rather than becoming a control that does nothing. Opening a `requirement_version` also points the Requirements canvas dropdown at that version, since Requirements is one consolidated row.)*
 - **FR-38:** Failed or paused nodes expose supported recovery actions such as retry, resume, cancel, or open logs.
 - **FR-39:** The visualizer can be implemented with polling for MVP and must not require WebSocket/SSE delivery.
@@ -970,9 +970,9 @@ FR-31b/FR-31c and FR-34.
   (`graph_analytics_ai/product/service.py:2159`) returns all five as records — templates and
   use cases became real entities with FR-19..FR-26, replacing the bare ID strings this
   requirement was previously held Partial for. The "Epochs" and "Executions" cards render in
-  `AnalysisCatalogCanvas` (`frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:148`
-  and `:166`); templates and the "Use Cases" card in `UseCaseTemplateCanvas`
-  (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:219` and `:342`); requirement
+  `AnalysisCatalogCanvas` (`frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:146`
+  and `:164`); templates and the "Use Cases" card in `UseCaseTemplateCanvas`
+  (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:217` and `:340`); requirement
   versions in the existing Requirements canvas. Execution references with no product record —
   from runs that predate these entities — are returned as `unresolved_template_ids` /
   `unresolved_use_case_ids` rather than dropped, so a lineage gap stays visible instead of
@@ -983,7 +983,7 @@ FR-31b/FR-31c and FR-34.
   rows, backed by the workspace/status/algorithm/epoch/graph/ date index
   (`ensure_persistent_indexes`, `graph_analytics_ai/product/storage/arangodb.py:208`). The
   filter bar above "Executions" in
-  `frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:166` drives it server-side via
+  `frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:164` drives it server-side via
   `listAnalysisExecutions` (`frontend/src/lib/product-api/client.ts:379`), which omits blank
   filters — a present-but-empty filter is a real constraint server-side and would match
   nothing. Filter options are derived from the workspace's own executions rather than
@@ -993,7 +993,7 @@ FR-31b/FR-31c and FR-34.
   case to requirement. *(Implemented: `ProductService.get_analysis_lineage`
   (`graph_analytics_ai/product/service.py:2279`) returns the ID chain plus the matching report
   and execution records; the "Trace" action per execution row renders it as an ordered
-  "Lineage" trail in `frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:380` via
+  "Lineage" trail in `frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:378` via
   `getAnalysisLineage` (`frontend/src/lib/product-api/client.ts:417`). Template and use case
   render as IDs — the trail states this inline — until their product entities ship.)*
 - **FR-48:** Users can compare executions across epochs. *(Implemented:
@@ -1001,7 +1001,7 @@ FR-31b/FR-31c and FR-34.
   validates workspace scope and returns result-count and numeric performance-metric deltas
   against the first selected execution. Users pick executions with per-row checkboxes and
   compare from the "Comparison" card
-  (`frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:331`); the action requires at
+  (`frontend/src/components/workspace/AnalysisCatalogCanvas.tsx:329`); the action requires at
   least two selections, since deltas are relative to the first. Verified in a browser:
   comparing two executions produced −400 results and −2,100 ms against the baseline.)*
 
@@ -1010,7 +1010,7 @@ FR-31b/FR-31c and FR-34.
 - **FR-49:** The product supports import from AdTech-style YAML/docs projects.
   *(Implemented. UI: an "Import Project Bundle" file picker sits beside FR-26's
   "Import Dictionary" control on the Use Cases & Templates canvas
-  (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:438`), posting
+  (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:436`), posting
   through `importVerticalProject`
   (`frontend/src/lib/product-api/client.ts:360`). The picker accepts `.yaml`,
   `.yml`, and `.json`; the extension only chooses which parser is tried first,
@@ -1027,7 +1027,7 @@ FR-31b/FR-31c and FR-34.
   carries `use_cases` and `templates`, and templates resolve their use case by
   title. See FR-50 for why one format covers both.)*
 - **FR-50:** The product supports import from clinical trials/CRO and open source intelligence analysis template files.
-  *(Implemented by the same importer and the same "Import Project Bundle" control as FR-49 (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:438`).
+  *(Implemented by the same importer and the same "Import Project Bundle" control as FR-49 (`frontend/src/components/workspace/UseCaseTemplateCanvas.tsx:436`).
   FR-49 and FR-50 differ in domain
   vocabulary, not structure — both describe "here are the analytical questions
   and the algorithm configurations that answer them" — so a `vertical`
