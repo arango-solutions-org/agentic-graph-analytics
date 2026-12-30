@@ -22,6 +22,12 @@ from graph_analytics_ai.product.models import WorkflowRunStatus, WorkflowStepSta
 from test_agentic_run_supervisor import _FakeRunner, _seed_workspace_and_run
 
 
+@pytest.fixture(autouse=True)
+def engines_on_the_profiles_cluster(monkeypatch):
+    """Runs on a connection to another cluster than the engines' are refused."""
+    monkeypatch.setenv("ARANGO_ENDPOINT", "http://arango")
+
+
 def _report(job_id="gae-job-1", title="Analysis Report: Influence"):
     return AnalysisReport(
         title=title,
