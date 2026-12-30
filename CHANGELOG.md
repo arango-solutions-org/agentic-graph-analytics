@@ -19,6 +19,13 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   when asked to with `force_llm`. The graph profile shows what was unclear and whether the
   LLM resolved it. Only names, indexes, counts and type names are sent, never document
   values. The deployed bundle now includes `arangodb-schema-analyzer`, which this needs
+- On the Arango platform, a run on a connection that uses the platform login now runs its
+  graph analyses as the person who started it, in that connection's database. They used the
+  deployment's own login and database. Not yet verified on a platform
+- The Requirements Copilot shows how many of each entity and relationship type a graph has,
+  suggests analyses for specific types ("PageRank on Person via KNOWS"), describes the other
+  graphs in the workspace, and marks where every statement in the draft came from. It asks
+  about anything the schema analysis could not settle
 - Every row in the workspace's asset panel has a "More actions" button, so deleting a
   connection, graph profile or run, and retrying a run, no longer need a right-click
 
@@ -59,6 +66,8 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   start while other engines are up, on Arango Managed Platform
 
 ### Fixed
+- Verifying a connection reported the self-managed Graph Analytics Engine as reachable even
+  when its engines could not be listed
 - Use cases built from a schema suggestion, and imported project bundles, no longer carry
   an algorithm the engine does not implement. When another one is substituted, the
   report's Overview says which was planned and which ran

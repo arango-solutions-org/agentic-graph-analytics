@@ -330,6 +330,7 @@ class GAEOrchestrator:
         verbose: bool = True,
         gae_connection: Optional[GAEConnectionBase] = None,
         reuse_engine: bool = False,
+        db_connection: Optional[Any] = None,
     ):
         """
         Initialize orchestrator.
@@ -339,10 +340,12 @@ class GAEOrchestrator:
             gae_connection: Optional GAE connection (will be created if not provided)
             reuse_engine: Share one engine and one loaded graph across calls.
                 Caller MUST call shutdown() to delete the engine.
+            db_connection: Database the results are stored in and checked in
+                (the configured one if not provided)
         """
         self.verbose = verbose
         self.gae: Optional[GAEConnectionBase] = gae_connection
-        self.db = None
+        self.db = db_connection
         self._connecting = threading.Lock()
 
         # Opt-in engine/graph reuse across run_analysis() calls.
