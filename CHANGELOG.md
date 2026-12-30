@@ -93,8 +93,14 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   earlier steps, times and errors
 - Exporting a report with charts to HTML failed
 - A run's execution step read as completed when some of its analyses had failed. It now
-  names them and says why, and fails when none succeeded
+  names them and says why. When none succeeded, the step and the run are marked failed
 - Reports from the deployed service had no charts, because its bundle lacked `plotly`
+- A run no longer starts engines that cannot help it. Results rejected as wrong are not
+  computed again on up to three more engines, and cancelling takes effect before the next
+  analysis or retry instead of after all of them. The analysis under way still finishes
+- A run on a connection that uses a password analyzes that connection's database. It read
+  the deployment's own one. A connection to another cluster than the deployment's engines
+  use is refused before an engine starts
 - The deployed service never executed a run: it showed as running forever, because the
   bundle did not turn on the run supervisor. It now does, and it uses the self-managed
   engine API. Packaging also installs `aiohttp`, which parallel runs need with OpenRouter,

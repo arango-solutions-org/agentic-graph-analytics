@@ -192,3 +192,18 @@ def test_starting_a_finished_run_again_clears_the_last_attempt():
     assert restarted.started_at > datetime(2026, 1, 1, tzinfo=timezone.utc)
     assert restarted.errors == []
     assert {step.status for step in restarted.steps} == {WorkflowStepStatus.PENDING}
+
+
+def test_a_run_whose_analyses_all_failed_is_a_failed_run():
+    """It used to be marked completed, with no errors or warnings."""
+
+    service, repository, run = _seed_workspace_and_run()
+    state = _state()
+    state.execution_results[0].success = False
+    state.execution_results[0].error = "not supported"
+
+    _run_to_completion(service, run, state)
+
+    stored = repository.get_workflow_run(run.run_id)
+    assert stored.status is WorkflowRunStatus.FAILED
+    assert stored.errors == ["No analysis succeeded: not supported"]
