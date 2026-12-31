@@ -15,11 +15,11 @@ _NAMES = [
     ("label_propagation", r"\blabel[\s_-]?prop(?:agation)?\b"),
     (
         "scc",
-        r"\bscc\b|\bstrongly[\s\w-]{0,14}?[\s_-]connected\b(?:[\s_-]components?\b)?",
+        r"\bscc\b|\bstrongly(?:[\s/]+(?:(?:and|or)\s+)?weakly)?[\s_-]+connected\b(?:[\s_-]components?\b)?",
     ),
     (
         "wcc",
-        r"\bwcc\b|\bweakly[\s\w-]{0,16}?[\s_-]connected\b(?:[\s_-]components?\b)?"
+        r"\bwcc\b|\bweakly(?:[\s/]+(?:(?:and|or)\s+)?strongly)?[\s_-]+connected\b(?:[\s_-]components?\b)?"
         r"|(?<!strongly[\s_-])\bconnected[\s_-]components?\b",
     ),
     ("betweenness", r"\bbetweenn?ess\b"),
@@ -38,11 +38,13 @@ _PATTERNS = [(name, re.compile(pattern, re.IGNORECASE)) for name, pattern in _NA
 
 # "Do not use PageRank" must not select PageRank.
 _NEGATION = re.compile(
-    r"\b(?:not(?!\s+(?:only|just)\b)|no|never|without|except|excluding|avoid"
-    r"|don['’]t|rather\s+than|instead\s+of)\b",
+    r"\b(?:not(?!\s+(?:only|just)\b)|no|never|neither|nor|without|except|avoid|skip"
+    r"|omit|ignore|exclud(?:e|ing)|don['’]t|rather\s+than|instead\s+of)\b",
     re.IGNORECASE,
 )
-_CLAUSE_END = re.compile(r"[.;,:\n]|\b(?:but|so)\b", re.IGNORECASE)
+# "PageRank is not suitable"
+_REFUSED_AFTER = re.compile(r"\s+(?:is|are|was)(?:\s+not|n['’]t)\b", re.IGNORECASE)
+_CLAUSE_END = re.compile(r"[.;,:\n]|\b(?:but|so|and\s+(?:run|use))\b", re.IGNORECASE)
 _REACH = 30
 
 # "The key accounts in each connected component" asks for a ranking, not for components.
@@ -58,7 +60,8 @@ def named_algorithms(text: str) -> List[str]:
     for name, pattern in _PATTERNS:
         for match in pattern.finditer(text or ""):
             before = text[max(0, match.start() - _REACH) : match.start()]
-            if not (_is_negated(before) or _is_scope(before, match.group())):
+            refused = _is_negated(before) or _REFUSED_AFTER.match(text, match.end())
+            if not (refused or _is_scope(before, match.group())):
                 found.append((match.start(), name))
                 break
     return [name for _, name in sorted(found)]
