@@ -980,7 +980,8 @@ Your goal: Execute analyses reliably and efficiently."""
         )
         to_run = state.templates[:max_executions]
         left_out = [
-            {"name": t.name, "algorithm": t.algorithm.algorithm.value}
+            # A title can span lines, which would break the list it is shown in.
+            {"name": " ".join(t.name.split()), "algorithm": t.algorithm.algorithm.value}
             for t in state.templates[len(to_run) :]
         ]
         state.metadata["analyses_left_out"] = left_out

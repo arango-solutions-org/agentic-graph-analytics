@@ -11,6 +11,7 @@ from unittest.mock import create_autospec
 import pytest
 
 from graph_analytics_ai.ai.agents.base import AgentMessage, AgentState
+from graph_analytics_ai.ai.agents.runner import AgenticWorkflowRunner
 from graph_analytics_ai.ai.agents.specialized import ExecutionAgent, ReportingAgent
 from graph_analytics_ai.ai.documents.models import (
     Document,
@@ -26,6 +27,8 @@ from graph_analytics_ai.ai.execution.models import (
     ExecutionStatus,
 )
 from graph_analytics_ai.ai.generation.use_cases import UseCaseGenerator
+from graph_analytics_ai.ai.reporting.generator import ReportGenerator
+from graph_analytics_ai.ai.reporting.models import ReportFormat
 from graph_analytics_ai.ai.schema.models import GraphSchema, SchemaAnalysis
 from graph_analytics_ai.ai.templates.generator import TemplateGenerator
 
@@ -145,3 +148,54 @@ def test_the_run_log_says_it_as_well(asynchronous, capsys):
     _overviews(_state(FOUR), {"max_executions": 3}, asynchronous)
 
     assert "WARNING: Run limit is 3; not running: UC-001-4" in capsys.readouterr().out
+
+
+def test_a_title_with_line_breaks_stays_one_list_item(asynchronous):
+    state = _state("Run WCC and PageRank\n- for the whole graph")
+
+    overview = _overviews(state, {"max_executions": 1}, asynchronous)[0]
+
+    note = overview.split(HEADING)[1]
+    assert [line for line in note.splitlines() if line.startswith("- ")] == [
+        "- UC-001-2: Run WCC and PageRank - for the whole graph (pagerank) "
+        "(algorithm: pagerank)"
+    ]
+
+
+@pytest.mark.parametrize("output", list(ReportFormat))
+def test_every_format_shows_it(output):
+    state = _state("Run WCC and PageRank for <b>all</b>")
+    _overviews(state, {"max_executions": 1}, asynchronous=False)
+    generator = ReportGenerator(use_llm_interpretation=False, enable_charts=False)
+
+    text = generator.format_report(state.reports[0], output)
+
+    assert HEADING in text
+    listed = text[text.index(HEADING) :]
+    assert "UC-001-2" in listed and "algorithm: pagerank" in listed
+    if output is ReportFormat.HTML:
+        assert "&lt;b&gt;all&lt;/b&gt;" in listed
+
+
+def test_html_says_nothing_when_everything_ran():
+    state = _state(FOUR)
+    _overviews(state, {"max_executions": 4}, asynchronous=False)
+    generator = ReportGenerator(use_llm_interpretation=False, enable_charts=False)
+
+    assert HEADING not in generator.format_report(state.reports[0], ReportFormat.HTML)
+
+
+@pytest.mark.parametrize("limit, shown", [(3, True), (4, False)])
+def test_exported_files_show_it(tmp_path, limit, shown):
+    state = _state(FOUR)
+    _overviews(state, {"max_executions": limit}, asynchronous=False)
+    runner = AgenticWorkflowRunner.__new__(AgenticWorkflowRunner)  # needs no database
+
+    runner.export_reports(state, str(tmp_path))
+
+    files = list(tmp_path.glob("*.md"))
+    assert len(files) == limit
+    for file in files:
+        text = file.read_text()
+        assert (HEADING in text) is shown
+        assert ("- UC-001-4: " in text) is shown

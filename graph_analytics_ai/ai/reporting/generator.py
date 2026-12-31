@@ -308,7 +308,7 @@ class ReportGenerator:
         )
 
     @staticmethod
-    def _left_out_note(report: AnalysisReport) -> List[str]:
+    def left_out_note(report: AnalysisReport) -> List[str]:
         """List the planned analyses the run limit left out (FR-18a)."""
         left_out = report.metadata.get("analyses_left_out") or []
         if not left_out:
@@ -1863,7 +1863,7 @@ Provide ONLY the reformatted insights, nothing else."""
                 else "**Execution Time:** N/A"
             ),
             f"**Results:** {job.result_count or len(execution_result.results)} records",
-            *self._left_out_note(report),
+            *self.left_out_note(report),
             "",
             report.summary,
         ]
