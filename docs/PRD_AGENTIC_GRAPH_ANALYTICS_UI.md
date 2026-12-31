@@ -16,7 +16,8 @@ version actually changed.*
 
 - **0.8.16 (2026-12-31)** — From an accepted `/prd-sync` patch: FR-18a says that an
   algorithm the request names is the one that runs, and that a default is reported as a
-  default. Line references moved by that change (PR #96) are corrected.
+  default. Its note says what is still open: a run does not say which analyses its limit
+  left out. Line references moved by that change (PR #96) are corrected.
 - **0.8.15 (2026-12-31)** — **NFR-27 (A place to start, and help in place)** added.
   FR-31 says that failed analyses are recorded too. NFR-21's note covers pages a
   browser stored before 3.1.0-8. Line references moved by this work are corrected.
