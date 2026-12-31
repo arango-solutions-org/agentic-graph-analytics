@@ -94,6 +94,11 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   start while other engines are up, on Arango Managed Platform
 
 ### Fixed
+- A run uses the algorithm it was asked for. A request for "WCC", "connected components",
+  "label propagation" or "betweenness" ran PageRank and reported success, because the
+  planner knew none of those names. It also reads plain wording such as "cut off from the
+  rest", runs each algorithm when a request names several, and the report's Overview says
+  when the algorithm is a default or a stand-in
 - Opening any run but the newest showed no steps, and a running run's steps never updated
 - "Retry" on a finished agentic run did nothing. "Run again" now starts it, and clears the
   earlier steps, times and errors
