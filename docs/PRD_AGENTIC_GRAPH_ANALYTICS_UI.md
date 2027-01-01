@@ -1459,7 +1459,7 @@ older requirement, this section wins.
     over unchanged data re-runs as a no-op and reuses the same collection,
     satisfying the "reusable across runs" half of this requirement.
     *(Coded: `_materialize_projections`,
-    `graph_analytics_ai/gae_orchestrator.py:783`; strategy chain resolved from `load_strategy` at `graph_analytics_ai/gae_orchestrator.py:858`. A materialization failure falls through to the
+    `graph_analytics_ai/gae_orchestrator.py:781`; strategy chain resolved from `load_strategy` at `graph_analytics_ai/gae_orchestrator.py:856`. A materialization failure falls through to the
     next tier rather than failing the run. PARTIAL: it cannot succeed as written. Its
     AQL uses `@value`, which is never bound; its `_proj_` names are reserved for system
     collections; and its edges would still point at the source collections' vertices.)*
@@ -1813,13 +1813,13 @@ older requirement, this section wins.
   engine that was already up MUST be left alone, because the platform does not
   report whether it is in use; the run MUST name it in the log and say how to
   delete it, since a leftover engine keeps billing.
-  *(Implemented: `EngineLease.acquire` (`graph_analytics_ai/engine_lease.py:58`) and
-  `EngineLease.release` (`graph_analytics_ai/engine_lease.py:106`) let analyses that
+  *(Implemented: `EngineLease.acquire` (`graph_analytics_ai/engine_lease.py:74`) and
+  `EngineLease.release` (`graph_analytics_ai/engine_lease.py:190`) let analyses that
   run at once share one engine, which the last to finish deletes. The algorithms in
   `OWN_ENGINE_ALGORITHMS` (`graph_analytics_ai/gae_orchestrator.py:67`) get one
   to themselves with `exclusive=True`. Checked on a live engine with 3.1M nodes and 17.5M edges.
   `GAEOrchestrator._check_existing_engines`
-  (`graph_analytics_ai/gae_orchestrator.py:471`) names the engines it did not start.)*
+  (`graph_analytics_ai/gae_orchestrator.py:499`) names the engines it did not start.)*
 
 ### Performance
 
