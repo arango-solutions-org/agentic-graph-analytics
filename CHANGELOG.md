@@ -101,6 +101,11 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   start while other engines are up, on Arango Managed Platform
 
 ### Fixed
+- HTML reports and the Markdown files `export_reports` writes say why an algorithm ran when
+  the request did not ask for it: a default, or a replacement for one the engine does not
+  have. Only the other report formats said so. The Markdown files now also name the
+  algorithm. The MCP tool `get_workflow_status` returns all of this for each report, and
+  the analyses the run's limit left out
 - Analyses that run at the same time no longer affect each other. When two engines gave
   their jobs the same number, one analysis could be reported with the other's success or
   failure, or recorded with the types the other was run on

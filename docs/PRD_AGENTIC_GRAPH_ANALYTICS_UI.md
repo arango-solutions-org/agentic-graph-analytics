@@ -803,7 +803,7 @@ version without losing prior context, audit trail, or domain.
   more than 10,000 nodes betweenness is estimated from 1,000 random start nodes. A run
   executes only its first few analyses (three by default): `_within_run_limit`
   (`graph_analytics_ai/ai/agents/specialized.py:972`) records the rest and `left_out_note`
-  (`graph_analytics_ai/ai/reporting/generator.py:313`) lists them. Open: HTML output and
+  (`graph_analytics_ai/ai/reporting/generator.py:302`) lists them. Open: HTML output and
   exported files do not say why an algorithm was chosen or replaced. Generation:
   `UseCaseGenerator._use_case_from_suggestion`
   (`graph_analytics_ai/ai/generation/use_cases.py:344`) resolves the analyzer's free-form
@@ -815,8 +815,8 @@ version without losing prior context, audit trail, or domain.
   stored as `algorithm_substituted_from`, `algorithm_unrunnable_names` and a reason, and
   logged (`graph_analytics_ai/ai/templates/generator.py:460`); a use case built by hand with
   an unsupported name is caught here. Report: the Overview, which every report has, names the
-  planned algorithm next to the one that ran (`_substitution_note`,
-  `graph_analytics_ai/ai/reporting/generator.py:293`), and the Discovery Summary renders the
+  planned algorithm next to the one that ran (`algorithm_note`,
+  `graph_analytics_ai/ai/reporting/models.py:200`), and the Discovery Summary renders the
   executed job's algorithm (`_create_discovery_summary_content`,
   `graph_analytics_ai/ai/reporting/generator.py:200`).)*
 - **FR-19:** Users can manually create and edit draft use cases. *(Implemented:
@@ -1664,7 +1664,7 @@ older requirement, this section wins.
   *(Implemented, PR #69: the runner's `industry` argument
   (`graph_analytics_ai/ai/agents/runner.py:71`) and `gaai run-agentic --industry`
   (`graph_analytics_ai/ai/cli.py:226`); the "Industry Context" prompt section
-  (`graph_analytics_ai/ai/reporting/generator.py:1298`); the error for unknown names
+  (`graph_analytics_ai/ai/reporting/generator.py:1287`); the error for unknown names
   (`graph_analytics_ai/ai/reporting/custom_verticals.py:199`); and the chip-design
   switch, for a schema with a vertex collection named `RTL_*` or `FSM_*`
   (`graph_analytics_ai/ai/agents/specialized.py:1348`, and `:1579` for parallel
