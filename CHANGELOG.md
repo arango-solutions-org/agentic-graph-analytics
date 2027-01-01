@@ -103,7 +103,7 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   failure, or recorded with the types the other was run on
 - Every analysis keeps its own time limit. When two ran at once, the first to finish
   removed the other's limit, so a stuck job was waited on for ever while its engine
-  kept billing
+  kept billing. `GAEOrchestrator.current_analysis` is removed
 - A run keeps every report it wrote. Each engine numbers its own jobs, and a second report
   with the same number was dropped without a warning. This could happen when a run used
   several engines, as betweenness and label propagation do, or when a finished run was
