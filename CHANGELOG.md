@@ -107,6 +107,13 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   algorithm. The MCP tool `get_workflow_status` returns all of this for each report, and
   the analyses the run's limit left out. A suggestion from the schema analysis that names
   no algorithm is now reported as a default too
+- Analyses that run at once no longer bring down the engine of a large graph. Each loaded
+  its own copy of the graph, and a third copy ran the engine out of memory. Analyses of the
+  same graph now share one copy, and an engine is given two different graphs at most. They
+  also take turns to run their algorithms, because engine 0.2.0 sometimes hung when two
+  started close together. Checked on an engine with 3.1M nodes and 17.5M edges
+- A result reports how many nodes and edges its graph has. The numbers were always 0,
+  because the engine's answer was read by the wrong names
 - Analyses that run at the same time no longer affect each other. When two engines gave
   their jobs the same number, one analysis could be reported with the other's success or
   failure, or recorded with the types the other was run on
