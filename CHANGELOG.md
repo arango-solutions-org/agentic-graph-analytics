@@ -101,6 +101,10 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   start while other engines are up, on Arango Managed Platform
 
 ### Fixed
+- Correct SCC results are no longer rejected. The check looked at 100 nodes and failed the
+  analysis when each was in a component of its own, which is the right answer for nodes on
+  no cycle. WCC is still rejected when no two nodes share a component, but only after all
+  results are searched
 - Analyses that run at once no longer bring down the engine of a large graph. Each loaded
   its own copy of the graph, and a third copy ran the engine out of memory. Analyses of the
   same graph now share one copy, and an engine is given two different graphs at most. They
