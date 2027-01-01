@@ -121,6 +121,21 @@ def test_the_mcp_result_lists_what_the_limit_left_out(monkeypatch):
     assert [a["algorithm"] for a in report["analyses_left_out"]] == ["pagerank"]
 
 
+def test_a_name_with_line_breaks_stays_one_paragraph(tmp_path):
+    state = _finished("Run Louvain")
+    selected = state.reports[0].metadata["selected_analysis"]
+    selected["algorithm_substituted_from"] = ["k\n\n# core"]
+    selected["algorithm_unrunnable_names"] = ["k\n\n# core"]
+    runner = AgenticWorkflowRunner.__new__(AgenticWorkflowRunner)
+
+    runner.export_reports(state, str(tmp_path))
+
+    assert (
+        "**Planned algorithm:** k # core. The Graph Analytics Engine has no "
+        "algorithm named k # core. wcc ran instead."
+    ) in next(tmp_path.glob("*.md")).read_text().splitlines()
+
+
 def test_a_name_from_the_request_cannot_add_markup_to_the_page():
     """A planned name can be free text that an LLM wrote."""
     report = _finished("Run Louvain").reports[0]

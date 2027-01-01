@@ -776,7 +776,7 @@ version without losing prior context, audit trail, or domain.
   Constraints and non-functional requirements MUST NOT become analyses. The schema analysis's
   own suggestions MUST be used only when the user gave no requirements or none that can be
   analyzed. An autonomous run plans its own analyses first (FR-75). *(Implemented:
-  `UseCaseGenerator.generate` (`graph_analytics_ai/ai/generation/use_cases.py:118`),
+  `UseCaseGenerator.generate` (`graph_analytics_ai/ai/generation/use_cases.py:123`),
   `_requirements_to_analyze` (`:163`) and `_is_covered` (`:180`). Requirements of lower
   priority are used when nothing else was asked for.)*
 - **FR-18a (Planned algorithms are validated where they are generated):** Any
@@ -796,7 +796,7 @@ version without losing prior context, audit trail, or domain.
   before execution; this generalises the rule to the curated and suggestion-derived paths,
   which predate it. *(Implemented, except as noted. Request: `named_algorithms`
   (`graph_analytics_ai/ai/generation/algorithm_wording.py:57`) reads the names in the request,
-  `_choose_algorithm` (`graph_analytics_ai/ai/generation/use_cases.py:227`) runs them, and the
+  `_choose_algorithm` (`graph_analytics_ai/ai/generation/use_cases.py:232`) runs them, and the
   report's Overview gives the reason when a default ran. A named algorithm the engine lacks
   follows the substitution rule above. PageRank, betweenness and label propagation have been
   run on a live engine through the orchestrator, not yet from a request in the workspace. On
@@ -806,7 +806,7 @@ version without losing prior context, audit trail, or domain.
   (`graph_analytics_ai/ai/reporting/generator.py:302`) lists them. Open: HTML output and
   exported files do not say why an algorithm was chosen or replaced. Generation:
   `UseCaseGenerator._use_case_from_suggestion`
-  (`graph_analytics_ai/ai/generation/use_cases.py:344`) resolves the analyzer's free-form
+  (`graph_analytics_ai/ai/generation/use_cases.py:346`) resolves the analyzer's free-form
   suggestion with `resolve_algorithm_name`. A name the engine does not implement is replaced
   from `USE_CASE_TO_ALGORITHM`, and what was asked for is kept in
   `UseCase.requested_algorithms`. Import: `import_vertical_project` drops an unsupported
@@ -1636,7 +1636,7 @@ older requirement, this section wins.
   filtered out of the curated list in `get_workspace_overview`
   (`graph_analytics_ai/product/service.py:398`). "Reports what it chose and why": the
   planner's reason is carried on `UseCase.rationale`
-  (`graph_analytics_ai/ai/generation/use_cases.py:57`) rather than folded into the
+  (`graph_analytics_ai/ai/generation/use_cases.py:62`) rather than folded into the
   description, and the Discovery Summary opens with the analysis selected, the algorithm, the
   collections it was scoped to, and the reason (`_create_discovery_summary_content`,
   `graph_analytics_ai/ai/reporting/generator.py:200`). What it reports is what **ran**, not

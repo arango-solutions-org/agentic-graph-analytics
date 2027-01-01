@@ -105,7 +105,8 @@ itself, and the work between 3.0.0 and it, are not yet recorded in this file; se
   the request did not ask for it: a default, or a replacement for one the engine does not
   have. Only the other report formats said so. The Markdown files now also name the
   algorithm. The MCP tool `get_workflow_status` returns all of this for each report, and
-  the analyses the run's limit left out
+  the analyses the run's limit left out. A suggestion from the schema analysis that names
+  no algorithm is now reported as a default too
 - Analyses that run at the same time no longer affect each other. When two engines gave
   their jobs the same number, one analysis could be reported with the other's success or
   failure, or recorded with the types the other was run on
